@@ -29,14 +29,21 @@ Read this carefully, because it is the key to interpreting the AI:
 - Random placement scores about 6%, not 1.6% (1 in 64), because pawns are interchangeable: any of eight pawns landing on a pawn square counts.
 - So for an AI model, three numbers matter: how far **above 36%** it gets on real boards (that part needs actual vision), how far **above 7%** it gets on scrambled boards (that part is pure vision, no prior can help), and whether the **gap between them grows as the image blurs** (the chunking signature).
 
-## 4. How to read the AI results once they exist
+## 4. What Gemini did (Gemini 3.5 Flash-Lite, 60 positions × 2 boards × 3 blur levels)
+
+- **Chunking gap: yes, but flat.** 78.6% on real boards vs. 62.3% on scrambled ones (clear images), gap +16.3 pp (95% CI +9.1 to +23.6). Under heavy blur the gap was +15.3 pp; the change of −1.0 pp (CI −9.7 to +7.7) is a null result. The model has a real-board advantage, but it does not grow when information is removed the way a master's does.
+- **Normalization: yes on clear images, gone under blur.** Wrong placements on scrambled boards landed on more typical squares than the boards themselves (0.61 vs. 0.56, p < 0.001; 37% in the top quarter vs. 25% chance). Under heavy blur this fell to 0.57 (p = 0.44).
+- **Chunks: weak unit behaviour.** Guarded pieces were recalled 79% vs. 74% for lone pieces (+6.3 pp, CI −3.6 to +16.1, null). Coherence, how much more often a piece's partner is recalled when the piece is, was +11.6 pp (CI +2.1 to +22.2): real but small, and well below the no-vision prior's +26 pp. So the model mostly reads pieces one by one and leans on a chess prior only at the edges.
+- **Reading guide for the second model (Gemini 3.5 Flash, run in progress):** a larger gap, a gap that grows with blur, or higher coherence would mean the bigger model behaves more like the expert; the same numbers would mean scale does not buy chunking.
+
+## 4b. How to read the AI results
 
 Run `python experiment/run_all.py` with a key in `experiment/.env`. Then:
 
 1. **Chunking gap** (real − scrambled). If it is clearly positive and *grows* from clear to heavy blur (the confidence interval of the heavy-minus-clear change excludes zero), the model is leaning on learned patterns exactly the way a master does when the glimpse is short. If real and scrambled fall together, the model is reading pieces one by one, like a beginner, and does not chunk.
 2. **Normalization**. On scrambled boards, look at the "typicality" of wrong placements. The scrambled boards themselves have a typicality of about 0.5 (by construction). If the model's errors average clearly above that (and the share in the top quarter of typical squares is clearly above 25%), the model is "normalizing" random boards toward real-game squares, the same bias people show.
 3. **Inside the chunks**. On real boards, pieces that guard or are guarded by a friendly piece ("chunked") should be recalled more often than lone pieces, and a recalled piece's partner should be recalled more often than a missed piece's partner ("coherence"). Big positive numbers mean the model treats a chunk as a unit, like a person; near zero means it reads the pieces one by one. Comparing the small and large Gemini model is our novice-vs-expert axis.
-4. **Honesty check**. If the confidence intervals straddle zero, say so: with 60 positions a null result is a legitimate finding. The site, README and charts update automatically from `results/summary.json`; no text needs retyping.
+4. **Honesty check**. If the confidence intervals straddle zero, say so: with 60 positions a null result is a legitimate finding (and two of our headline tests are null). The site, README and charts update automatically from `results/summary.json`; no text needs retyping.
 
 ## 5. Human results we compare against (quoted exactly)
 

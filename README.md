@@ -42,10 +42,12 @@ flowchart LR
 
 ## Results
 
-> **Model runs: pending.** No API key was available on the build machine, so AI rows are absent. Baselines are final. Charts and the website regenerate automatically after `python run_all.py` with a key.
-
 | Model | Condition | Real | Scrambled | Gap (95% CI) |
 |---|---|---|---|---|
+| Gemini 3.5 Flash-Lite | clear | 78.6% | 62.3% | +16.3 pp (+9.1, +23.6) |
+| Gemini 3.5 Flash-Lite | medium | 78.6% | 65.3% | +13.3 pp (+5.5, +21.4) |
+| Gemini 3.5 Flash-Lite | heavy | 74.5% | 59.2% | +15.3 pp (+9.0, +21.6) |
+| Gemini 3.5 Flash | | *run in progress* | | |
 | Typical-squares baseline (no vision) | all | 36.2% | 7.3% | +28.9 pp (+25.2, +32.7) |
 | Random placement | all | 5.9% | 6.0% | −0.1 pp (−0.3, +0.1) |
 
@@ -54,7 +56,7 @@ flowchart LR
 ![chunks](experiment/results/charts/chunk_recall.png)
 ![human](experiment/results/charts/human_reference.png)
 
-What the baselines already tell us: a pure chess prior (no image at all) reaches roughly novice level on real boards and chance on scrambled ones. An AI result is interesting only relative to those two numbers; see [FINDINGS.md](FINDINGS.md) for how to read the AI runs.
+Gemini shows a clear real-board advantage that does **not** grow with blur (heavy − clear = −1.0 pp, CI −9.7 to +7.7), normalizes errors toward typical squares on clear images (p < 0.001) but not under heavy blur, and recalls chunk partners together only weakly (coherence +11.6 pp, CI +2.1 to +22.2). Plain-language reading in [FINDINGS.md](FINDINGS.md).
 
 **Human comparison** (quoted in `experiment/data/human_reference.json`): Masters ≈92–93% on game positions vs. ≈21% on random; Experts 64.5% vs. 17.7%; novices ≈33% on game positions; everyone ≈3–4 pieces on random boards (Simon & Chase 1973; Gobet & Simon 1996).
 
