@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
-from .config import CHARTS, CONDITION_ORDER, DATA, read_json  # noqa: E402
+from .config import CHARTS, CONDITION_ORDER, DATA, E, read_json  # noqa: E402
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
@@ -35,7 +35,8 @@ plt.rcParams.update(
     }
 )
 
-LABELS = {"baseline_frequency": "No-vision baseline (typical squares)", "baseline_random": "Random placement"}
+LABELS = {m["id"]: m.get("label", m["model"]) for m in E["models"]}
+LABELS.update({"baseline_frequency": "No-vision baseline (typical squares)", "baseline_random": "Random placement"})
 
 
 def _label(m: str) -> str:

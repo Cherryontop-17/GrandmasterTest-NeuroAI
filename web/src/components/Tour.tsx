@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AI_MODELS, label, pct, pp } from '../lib/data'
 
 /** A 60-second guided tour: scrolls section to section with captions. Esc exits, Space pauses, arrows step. */
@@ -21,9 +22,18 @@ export function TourButton({ className = 'btn-ghost' }: { className?: string }) 
   return (
     <>
       <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">▶ {TOTAL}-second tour</button>
-      {open && <Tour onClose={() => setOpen(false)} />}
+      {open && createPortal(<Tour onClose={() => setOpen(false)} />, document.body)}
     </>
   )
+}
+
+const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
+
+function pickVoice(): SpeechSynthesisVoice | null {
+  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith('en'))
+  const preferred = ['Google UK English Female', 'Microsoft Sonia', 'Microsoft Libby', 'Microsoft Aria', 'Samantha', 'Daniel']
+  for (const name of preferred) { const v = voices.find((x) => x.name.includes(name)); if (v) return v }
+  return voices.find((v) => v.localService) ?? voices[0] ?? null
 }
 
 function Tour({ onClose }: { onClose: () => void }) {
@@ -31,13 +41,34 @@ function Tour({ onClose }: { onClose: () => void }) {
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [sound, setSound] = useState(() => canSpeak && localStorage.getItem('tour-sound') !== 'off')
+  const [spoken, setSpoken] = useState(false) // true while an utterance is running for the current stop
   const closeRef = useRef<HTMLButtonElement>(null)
   const stop = STOPS[i]
+
+  // speak the caption; the stop advances when speech ends (or after its timer if speech is off/unavailable)
+  useEffect(() => {
+    if (!sound || !canSpeak || paused) return
+    const u = new SpeechSynthesisUtterance(stop.caption)
+    u.rate = 1.02
+    u.pitch = 1
+    const v = pickVoice()
+    if (v) u.voice = v
+    let ended = false
+    u.onstart = () => setSpoken(true)
+    u.onend = u.onerror = () => { ended = true; setSpoken(false) }
+    window.speechSynthesis.cancel()
+    window.speechSynthesis.speak(u)
+    return () => { if (!ended) window.speechSynthesis.cancel(); setSpoken(false) }
+  }, [i, sound, paused, stop.caption])
+
+  useEffect(() => () => { if (canSpeak) window.speechSynthesis.cancel() }, [])
 
   const go = useCallback((n: number) => {
     const next = Math.max(0, Math.min(STOPS.length - 1, n))
     setI(next)
     setProgress(0)
+    setSpoken(false)
     const el = document.getElementById(STOPS[next].id)
     el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }, [reduce])
@@ -53,13 +84,23 @@ function Tour({ onClose }: { onClose: () => void }) {
     const started = Date.now()
     const t = setInterval(() => {
       const p = (Date.now() - started) / (stop.seconds * 1000)
-      if (p >= 1) {
+      // with narration on, wait for the voice to finish before moving on
+      if (p >= 1 && !(sound && spoken)) {
         if (i === STOPS.length - 1) onClose()
         else go(i + 1)
-      } else setProgress(p)
+      } else setProgress(Math.min(p, 1))
     }, 100)
     return () => clearInterval(t)
-  }, [i, paused, stop.seconds, go, onClose])
+  }, [i, paused, stop.seconds, go, onClose, sound, spoken])
+
+  const toggleSound = () => {
+    setSound((on) => {
+      const next = !on
+      localStorage.setItem('tour-sound', next ? 'on' : 'off')
+      if (!next && canSpeak) window.speechSynthesis.cancel()
+      return next
+    })
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -73,7 +114,7 @@ function Tour({ onClose }: { onClose: () => void }) {
   }, [i, go, onClose])
 
   return (
-    <div role="dialog" aria-modal="false" aria-label="Guided tour" className="fixed inset-x-0 bottom-0 z-50 p-4 md:p-6">
+    <div role="dialog" aria-modal="false" aria-label="Guided tour" className="fixed inset-x-0 bottom-0 z-[60] p-4 md:p-6">
       <div className="mx-auto max-w-3xl rounded-2xl border border-gold-400/40 bg-ink-950/95 p-5 shadow-2xl backdrop-blur-md">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
@@ -93,6 +134,7 @@ function Tour({ onClose }: { onClose: () => void }) {
           <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="btn-ghost px-3 py-1 disabled:opacity-40">← Back</button>
           <button type="button" onClick={() => setPaused((p) => !p)} className="btn-primary px-3 py-1" aria-pressed={paused}>{paused ? 'Resume' : 'Pause'}</button>
           <button type="button" onClick={() => (i === STOPS.length - 1 ? onClose() : go(i + 1))} className="btn-ghost px-3 py-1">{i === STOPS.length - 1 ? 'Finish' : 'Next →'}</button>
+          {canSpeak && <button type="button" onClick={toggleSound} className="btn-ghost px-3 py-1" aria-pressed={sound} aria-label={sound ? 'Turn narration off' : 'Turn narration on'}>{sound ? '🔊 Narration on' : '🔇 Narration off'}</button>}
           <span className="ml-auto text-xs text-ivory-500">Space pauses · arrows step · Esc exits</span>
         </div>
       </div>

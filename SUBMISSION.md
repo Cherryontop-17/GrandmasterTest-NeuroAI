@@ -22,7 +22,7 @@ Chunking is a cornerstone of cognitive neuroscience: it explains how a fixed sho
 ## Methodology
 - 60 real positions (both players ≥1800, 16–26 pieces) + 60 matched scrambled twins; square-frequency map from 1,500 separate games.
 - Three image conditions: clear; medium (160 px → 512 px, blur 1.0); heavy (96 px → 512 px, blur 2.0).
-- Models: Gemini 3.5 Flash-Lite and Gemini 3 Flash (small vs. full-size = our novice vs. expert); same prompt, temperature 0, no hidden reasoning.
+- Models (all free tier): Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite in full; Gemini 3 Flash (full-size) as a growing pilot, because its free tier allows 20 images a day. Same prompt, temperature 0, no hidden reasoning.
 - Baselines: typical-squares (piece list only, no image) and random placement.
 - Score: % of pieces on exactly the right square. 95% bootstrap CIs, paired Wilcoxon tests.
 

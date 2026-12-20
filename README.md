@@ -34,7 +34,7 @@ flowchart LR
 |---|---|---|
 | ![](web/public/samples/real_clear.png) | ![](web/public/samples/real_medium.png) | ![](web/public/samples/real_heavy.png) |
 
-**Models.** Configured in `project_config.json`. Run so far: Gemini 3.5 Flash-Lite and Gemini 3 Flash (thinking off), a small and a full-size model from one family, our analogue of novice vs. expert. Claude, GPT and Llama slots exist and run if a key is present in `experiment/.env`. Same prompt for all, temperature 0, every response cached under `experiment/cache/` by content hash, polite retry with back-off on 429/5xx.
+**Models.** Configured in `project_config.json`, all on Google's free tier. Full runs: Gemini 3.5 Flash-Lite and Gemini 3.1 Flash-Lite (one generation apart). Pilot: Gemini 3 Flash, the full-size model, whose free tier allows 20 requests per day, so it is marked `pilot_only` and grows by 20 images each time `python run_all.py --pilot` is run; charts label it with the number of boards covered. Claude, GPT and Llama slots exist and run if a key is present in `experiment/.env`. Same prompt for all, temperature 0, every response cached under `experiment/cache/` by content hash, polite retry with back-off on 429/5xx.
 
 **Baselines.** *Typical squares*: knows only the piece list; assigns pieces to their most frequent real-game squares (Hungarian assignment). *Random placement*: 50 random draws per board.
 
@@ -59,6 +59,10 @@ flowchart LR
 Gemini shows a clear real-board advantage that does **not** grow with blur (heavy − clear = −1.0 pp, CI −9.7 to +7.7), normalizes errors toward typical squares on clear images (p < 0.001) but not under heavy blur, and recalls chunk partners together only weakly (coherence +11.6 pp, CI +2.1 to +22.2). Plain-language reading in [FINDINGS.md](FINDINGS.md).
 
 **Human comparison** (quoted in `experiment/data/human_reference.json`): Masters ≈92–93% on game positions vs. ≈21% on random; Experts 64.5% vs. 17.7%; novices ≈33% on game positions; everyone ≈3–4 pieces on random boards (Simon & Chase 1973; Gobet & Simon 1996).
+
+## Human study (optional, free)
+
+The brain test can submit anonymous scores (board id, board type, score, optional rating bracket) to a Supabase free-tier table, opt-in only. To switch it on: create a free project at supabase.com, paste `supabase/schema.sql` into its SQL editor and run it, then put the project URL and anon key in `web/.env` (see `web/.env.example`) or, for the hosted site, as repository variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (Settings → Secrets and variables → Actions → Variables). Without them the study UI stays hidden. The anon key only permits inserts and reading aggregates.
 
 ## Reproduce
 

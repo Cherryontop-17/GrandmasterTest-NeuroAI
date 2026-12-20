@@ -82,6 +82,7 @@ export function Footer() {
             <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href={CONFIG.repo_url}>Source code</a>
             <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href={`${CONFIG.repo_url}/blob/main/FINDINGS.md`}>Findings</a>
             <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href={`${CONFIG.repo_url}/tree/main/experiment/results`}>Raw results</a>
+            <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href="grandmaster_test_paper.pdf">4-page paper (PDF)</a>
           </div>
         </div>
         <nav aria-label="Footer">
@@ -114,7 +115,7 @@ export function Nav() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3" aria-label="Sections">
         <a href="#" className="display text-lg text-ivory-50">♞ {CONFIG.title}</a>
         <div className="flex items-center gap-5">
-          <ul className="hidden gap-5 text-sm text-ivory-300 md:flex">
+          <ul className="hidden gap-4 text-sm text-ivory-300 lg:flex">
             {links.map(([h, t]) => <li key={h}><a href={h} className="hover:text-ivory-50">{t}</a></li>)}
           </ul>
           <TourButton className="rounded-full border border-gold-400/50 px-3 py-1 text-sm text-gold-400 transition hover:bg-gold-400 hover:text-ink-900" />

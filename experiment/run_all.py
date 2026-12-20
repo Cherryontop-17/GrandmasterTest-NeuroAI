@@ -113,6 +113,9 @@ def main() -> None:
     from grandmaster.charts import make_charts
 
     make_charts(summary)
+    from grandmaster.paper import make_paper
+
+    make_paper(summary)
     if last < 5:
         return
 
