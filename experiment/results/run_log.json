@@ -2,8 +2,11 @@
   "models": [
     {
       "id": "gemini",
-      "model": "gemini-2.5-flash",
-      "status": "skipped (no key)"
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "responses": 360,
+      "new_calls": 359,
+      "errors": 0
     },
     {
       "id": "claude",
