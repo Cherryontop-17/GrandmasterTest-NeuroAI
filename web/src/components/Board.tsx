@@ -57,27 +57,24 @@ export interface BoardProps {
 
 export function Board({ placement, showPieces = true, size = '100%', highlights, marks, cursor, onSquare, onSquarePointerDown, label, className, children, coords = false, animatePieces = false, flat = false }: BoardProps) {
   const reduce = useReducedMotion()
-  const squares = []
-  for (let sq = 0; sq < 64; sq++) {
+  const squares = Array.from({ length: 64 }, (_, sq) => {
     const f = sq % 8
     const r = Math.floor(sq / 8)
-    const x = f
-    const y = 7 - r
     const dark = (f + r) % 2 === 0
-    squares.push(
+    return (
       <rect
         key={sq}
-        x={x}
-        y={y}
+        x={f}
+        y={7 - r}
         width={1}
         height={1}
         fill={highlights?.get(sq) ?? (dark ? DARK : LIGHT)}
         onClick={onSquare ? (e) => onSquare(sq, e) : undefined}
         onPointerDown={onSquarePointerDown ? (e) => onSquarePointerDown(sq, e) : undefined}
         style={{ cursor: onSquare ? 'pointer' : 'default' }}
-      />,
+      />
     )
-  }
+  })
   const pieces = showPieces
     ? [...placement.entries()].map(([sq, s]) => {
         const f = sq % 8

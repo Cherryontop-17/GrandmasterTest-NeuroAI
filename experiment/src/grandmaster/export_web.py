@@ -60,11 +60,30 @@ def export(positions: list[dict], summary: dict) -> None:
     if (RESULTS / "render_settings.json").exists():
         shutil.copy(RESULTS / "render_settings.json", WEB_DATA / "render_settings.json")
 
-    # 5. a handful of sample images for the methods section
-    img_dir = WEB_DATA.parent.parent / "public" / "samples"
-    img_dir.mkdir(parents=True, exist_ok=True)
+    # 5. per-board AI reconstructions (cached answers only) + every rendered image, for the glance slider
+    long_path = RESULTS / "scores_long.json"
+    if long_path.exists():
+        recon: dict[str, dict[str, str | None]] = {}
+        for r in read_json(long_path):
+            if r["model"].startswith("baseline") or "fen" not in r:
+                continue
+            recon.setdefault(r["model"], {})[f"{r['position']}|{r['board']}|{r['condition']}"] = r.get("fen")
+        write_json(WEB_DATA / "reconstructions.json", recon)
+    boards_dir = WEB_DATA.parent.parent / "public" / "boards"
     from .render import image_path
 
+    for p in positions:
+        for board in ("real", "random"):
+            for c in CONDITION_ORDER:
+                src = image_path(p["id"], board, c)
+                dst = boards_dir / c / f"{p['id']}_{board}.png"
+                if src.exists() and (not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime):
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(src, dst)
+
+    # 6. a handful of sample images for the methods section
+    img_dir = WEB_DATA.parent.parent / "public" / "samples"
+    img_dir.mkdir(parents=True, exist_ok=True)
     for board in ("real", "random"):
         for c in CONDITION_ORDER:
             src = image_path(positions[0]["id"], board, c)

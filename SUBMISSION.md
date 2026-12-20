@@ -22,14 +22,14 @@ Chunking is a cornerstone of cognitive neuroscience: it explains how a fixed sho
 ## Methodology
 - 60 real positions (both players ≥1800, 16–26 pieces) + 60 matched scrambled twins; square-frequency map from 1,500 separate games.
 - Three image conditions: clear; medium (160 px → 512 px, blur 1.0); heavy (96 px → 512 px, blur 2.0).
-- Models: Gemini 3.5 Flash-Lite and Gemini 3.5 Flash (small vs. large = our novice vs. expert); same prompt, temperature 0, no hidden reasoning.
+- Models: Gemini 3.5 Flash-Lite and Gemini 3 Flash (small vs. full-size = our novice vs. expert); same prompt, temperature 0, no hidden reasoning.
 - Baselines: typical-squares (piece list only, no image) and random placement.
 - Score: % of pieces on exactly the right square. 95% bootstrap CIs, paired Wilcoxon tests.
 
 ## Results
 - Typical-squares baseline (no vision): 36.2% real vs. 7.3% scrambled, gap +28.9 pp (95% CI +25.2 to +32.7). Random placement: ≈6% on both. So a chess prior alone is worth roughly novice level on real boards and nothing on scrambled ones.
 - Gemini 3.5 Flash-Lite: 78.6% real / 62.3% scrambled on clear images; gap +16.3 pp clear → +15.3 pp heavy (change −1.0 pp, 95% CI −9.7 to +7.7: the gap does not grow with blur). Normalization on clear images: error typicality 0.61 vs. 0.56 chance (p < 0.001; 37% of errors on top-quartile squares vs. 25% chance), fading to null under heavy blur (0.57, p = 0.44).
-- Chunks (Flash-Lite, real boards, clear): guarded pieces recalled 79.1% vs. lone pieces 73.5% (+6.3 pp, CI −3.6 to +16.1, null); coherence +11.6 pp (CI +2.1 to +22.2), so partners are forgotten together, but less so than for the no-vision prior (+26 pp). Gemini 3.5 Flash: run in progress.
+- Chunks (Flash-Lite, real boards, clear): guarded pieces recalled 79.1% vs. lone pieces 73.5% (+6.3 pp, CI −3.6 to +16.1, null); coherence +11.6 pp (CI +2.1 to +22.2), so partners are forgotten together, but less so than for the no-vision prior (+26 pp). Gemini 3 Flash: run in progress.
 - Human reference (quoted): Masters 92.3% / 21.1%, Experts 64.5% / 17.7% (Gobet & Simon 1996); novices ≈33%, everyone ≈3–4 pieces on random boards (Simon & Chase 1973).
 
 ## Impact

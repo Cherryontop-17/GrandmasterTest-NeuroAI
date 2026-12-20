@@ -4,6 +4,7 @@ import positions from '../data/positions.json'
 import human from '../data/human_reference.json'
 import provenance from '../data/provenance.json'
 import renderSettings from '../data/render_settings.json'
+import reconstructions from '../data/reconstructions.json'
 import config from '../../../project_config.json'
 
 export type Cond = 'clear' | 'medium' | 'heavy'
@@ -36,6 +37,7 @@ export const RESULTS = results as unknown as {
   run_log: { models?: { id: string; model: string; status: string; responses?: number }[]; pilot?: boolean }
   prompt: string
 }
+export const RECON = reconstructions as Record<string, Record<string, string | null>>
 export const HEATMAPS = heatmaps as { frequency: Record<string, number[]>; models: Record<string, Record<string, number[]>> }
 export const POSITIONS = positions as { id: string; real: string; random: string; n: number }[]
 export const HUMAN = human as {
@@ -49,7 +51,7 @@ export const MODEL_LABEL: Record<string, string> = {
   baseline_frequency: 'No-vision baseline',
   baseline_random: 'Random placement',
   gemini: 'Gemini Flash-Lite',
-  gemini_flash: 'Gemini Flash',
+  gemini_flash: 'Gemini 3 Flash',
   claude: 'Claude',
   openai: 'GPT',
   groq: 'Llama (Groq)',
@@ -95,3 +97,13 @@ export const HUMAN_POINTS = (() => {
     ],
   }
 })()
+
+/** Percentile rank (0..1) of each square for each piece symbol, from real-game frequency counts: 1 = most typical. */
+export const TYPICALITY: Record<string, number[]> = Object.fromEntries(
+  Object.entries(HEATMAPS.frequency).map(([sym, counts]) => {
+    const order = [...counts.keys()].sort((a, b) => counts[a] - counts[b])
+    const pct = new Array<number>(64).fill(0)
+    order.forEach((sq, rank) => { pct[sq] = rank / 63 })
+    return [sym, pct]
+  }),
+)

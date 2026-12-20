@@ -1,5 +1,6 @@
 import { CONFIG } from '../lib/data'
 import { Section } from './Section'
+import { TourButton } from './Tour'
 
 export function Impact() {
   const items = [
@@ -33,7 +34,7 @@ export function Limitations() {
   ]
   const ethics = [
     ['Data licence', 'Lichess open database is CC0. Font: DejaVu Sans (free licence). Recharts, Framer Motion and Tailwind are MIT.'],
-    ['No personal data', 'The brain test runs entirely in your browser. Nothing is stored, sent or tracked. The site has no analytics.'],
+    ['No personal data', 'The brain test runs in your browser. The site has no analytics. If you opt in, only board id, board type, score, optional rating bracket and time are stored, nothing identifying.'],
     ['Nothing hidden', 'Every raw model answer is saved and published with the code, so each number on this page can be traced back to the response that produced it.'],
     ['Honest reporting', 'Null results are reported as null results. Human figures are quoted from the published papers with page references.'],
   ]
@@ -51,11 +52,15 @@ export function Limitations() {
   )
 }
 
+const YEAR = new Date().getFullYear()
+
 export function Footer() {
   const links = [
     ['#test', 'Test your brain'],
     ['#science', 'The science'],
+    ['#brain', 'Brain vs. model'],
     ['#results', 'Results'],
+    ['#glance', 'Glance slider'],
     ['#compare', 'Brain vs. AI'],
     ['#methods', 'Methods'],
     ['#impact', 'Why it matters'],
@@ -94,7 +99,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-ivory-100/10 px-6 pt-6 text-xs">
-        <p>© {new Date().getFullYear()} {CONFIG.author}. The brain test runs in your browser; nothing is stored or tracked.</p>
+        <p>© {YEAR} {CONFIG.author}. The brain test runs in your browser; nothing is stored or tracked unless you opt in to the anonymous study.</p>
         <a className="transition hover:text-ivory-50" href="#main">Back to top ↑</a>
       </div>
     </footer>
@@ -102,15 +107,18 @@ export function Footer() {
 }
 
 export function Nav() {
-  const links = [['#test', 'Try it'], ['#science', 'Science'], ['#results', 'Results'], ['#compare', 'Brain vs AI'], ['#methods', 'Methods'], ['#impact', 'Impact'], ['#limits', 'Limits']]
+  const links = [['#test', 'Try it'], ['#science', 'Science'], ['#brain', 'Brain side'], ['#results', 'Results'], ['#glance', 'Glance'], ['#compare', 'Brain vs AI'], ['#methods', 'Methods'], ['#impact', 'Impact'], ['#limits', 'Limits']]
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-ivory-100/5 bg-ink-900/70 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-gold-400 focus:px-3 focus:py-1 focus:text-ink-900">Skip to content</a>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3" aria-label="Sections">
         <a href="#" className="display text-lg text-ivory-50">♞ {CONFIG.title}</a>
-        <ul className="hidden gap-5 text-sm text-ivory-300 md:flex">
-          {links.map(([h, t]) => <li key={h}><a href={h} className="hover:text-ivory-50">{t}</a></li>)}
-        </ul>
+        <div className="flex items-center gap-5">
+          <ul className="hidden gap-5 text-sm text-ivory-300 md:flex">
+            {links.map(([h, t]) => <li key={h}><a href={h} className="hover:text-ivory-50">{t}</a></li>)}
+          </ul>
+          <TourButton className="rounded-full border border-gold-400/50 px-3 py-1 text-sm text-gold-400 transition hover:bg-gold-400 hover:text-ink-900" />
+        </div>
       </nav>
     </header>
   )

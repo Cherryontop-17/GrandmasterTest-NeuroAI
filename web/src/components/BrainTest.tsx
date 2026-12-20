@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { parseFen, pieceList, pieceName, score, squareName, type Placement, type Sym } from '../lib/chess'
 import { AI_MODELS, HAS_AI, HUMAN_POINTS, POSITIONS, colorFor, label } from '../lib/data'
+import { RATING_LABEL, STUDY_ENABLED, submitTrial, type Rating } from '../lib/study'
 import { Board, Piece } from './Board'
 import { Section } from './Section'
 
@@ -55,13 +56,14 @@ export function BrainTest() {
 
   useEffect(() => {
     if (phase !== 'show') return
-    setAnnounce(`Board shown: ${[...target.entries()].map(([sq, s]) => `${pieceName(s)} ${squareName(sq)}`).join(', ')}. Memorise it.`)
+    const a = setTimeout(() => setAnnounce(`Board shown: ${[...target.entries()].map(([sq, s]) => `${pieceName(s)} ${squareName(sq)}`).join(', ')}. Memorise it.`), 0)
     const i = setInterval(() => setSecondsLeft((s) => s - 1), 1000)
     const t = setTimeout(() => {
       setPhase('rebuild')
       setAnnounce(`Pieces hidden. Rebuild the position: ${allPieces.length} pieces. Use the tray or keyboard: Tab to a piece, Enter to pick it up, arrow keys on the board, Enter to drop.`)
     }, VIEW_SECONDS * 1000)
     return () => {
+      clearTimeout(a)
       clearInterval(i)
       clearTimeout(t)
     }
@@ -183,7 +185,7 @@ export function BrainTest() {
   }
 
   return (
-    <Section id="test" eyebrow="The wow moment" title="Test your brain vs. AI" intro="You get the same deal the chess masters got: five seconds, then rebuild the board from memory. Choose a real position, a scrambled one, or let us surprise you. Nothing you do here is stored or sent anywhere.">
+    <Section id="test" eyebrow="The wow moment" title="Test your brain vs. AI" intro="You get the same deal the chess masters got: five seconds, then rebuild the board from memory. Choose a real position, a scrambled one, or let us surprise you. Nothing is stored or sent unless you choose to add your score to the anonymous study afterwards.">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,520px)_1fr]">
         <div>
           <div ref={boardRef} className="relative select-none touch-none" tabIndex={phase === 'rebuild' ? 0 : -1} role="application" aria-roledescription="chess board" aria-label="Chess board. Use arrow keys to move, Enter to place or pick up, Backspace to remove." onKeyDown={onBoardKey} onFocus={() => phase === 'rebuild' && setAnnounce(`Board focused at ${squareName(cursor)}.`)}>
@@ -294,6 +296,7 @@ export function BrainTest() {
                 {result.pct.toFixed(0)}% <span className="text-2xl text-ivory-500">({result.correct} of {result.total} pieces)</span>
               </p>
               <Comparison yours={result.pct} boardType={revealType} />
+              {STUDY_ENABLED && <StudyConsent key={`${pos.id}-${revealType}-${result.correct}`} positionId={pos.id} board={revealType} correct={result.correct} total={result.total} />}
               <p className="mt-4 text-xs text-ivory-500">Human figures: 5-second exposure, from Gobet &amp; Simon (1996) and Simon &amp; Chase (1973). AI figures: our experiment, clear images. One trial isn't a measurement, so take your number as a taste, not a verdict.</p>
             </motion.div>
           )}
@@ -306,6 +309,42 @@ export function BrainTest() {
         </div>
       )}
     </Section>
+  )
+}
+
+function StudyConsent({ positionId, board, correct, total }: { positionId: string; board: BoardType; correct: number; total: number }) {
+  const [agree, setAgree] = useState(false)
+  const [rating, setRating] = useState<Rating | ''>('')
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+  const send = async () => {
+    setState('sending')
+    try {
+      await submitTrial({ position_id: positionId, board, correct, total, rating: rating || null })
+      setState('done')
+    } catch {
+      setState('error')
+    }
+  }
+  if (state === 'done') return <p className="mt-4 rounded-xl bg-ink-700/70 p-3 text-sm text-ivory-300" role="status">Thank you. Your score joined the anonymous pool; see the live comparison in the <a className="underline" href="#study">human study</a> section.</p>
+  return (
+    <fieldset className="mt-4 rounded-xl border border-ivory-100/10 p-4 text-sm">
+      <legend className="px-1 text-ivory-300">Add this result to the anonymous study?</legend>
+      <p className="text-xs text-ivory-500">Opt-in only. We would store exactly: board <strong className="text-ivory-300">{positionId}</strong>, type <strong className="text-ivory-300">{board === 'real' ? 'real' : 'scrambled'}</strong>, score <strong className="text-ivory-300">{correct}/{total}</strong>, the rating bracket you pick, and the time. No name, email, IP address or device details, and nothing you can be identified by. It cannot be withdrawn later because nothing links it to you.</p>
+      <label className="mt-3 flex items-start gap-2 text-ivory-100">
+        <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 accent-gold-400" />
+        <span>I understand and want to add my anonymous score.</span>
+      </label>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <label className="text-ivory-300">Chess level <span className="text-ivory-500">(optional)</span>
+          <select value={rating} onChange={(e) => setRating(e.target.value as Rating | '')} className="ml-2 rounded-full border border-ivory-100/15 bg-ink-700 px-3 py-1 text-ivory-100">
+            <option value="">Prefer not to say</option>
+            {(Object.keys(RATING_LABEL) as Rating[]).map((r) => <option key={r} value={r}>{RATING_LABEL[r]}</option>)}
+          </select>
+        </label>
+        <button type="button" className="btn-primary px-4 py-1.5" disabled={!agree || state === 'sending'} onClick={send}>{state === 'sending' ? 'Sending…' : 'Add my score'}</button>
+        {state === 'error' && <span role="alert" className="text-xs text-series-random">Could not send. Nothing was stored.</span>}
+      </div>
+    </fieldset>
   )
 }
 

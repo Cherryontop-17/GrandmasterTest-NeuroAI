@@ -34,7 +34,7 @@ flowchart LR
 |---|---|---|
 | ![](web/public/samples/real_clear.png) | ![](web/public/samples/real_medium.png) | ![](web/public/samples/real_heavy.png) |
 
-**Models.** Configured in `project_config.json`. Run so far: Gemini 3.5 Flash-Lite and Gemini 3.5 Flash (thinking off), the small and large member of one model family, our analogue of novice vs. expert. Claude, GPT and Llama slots exist and run if a key is present in `experiment/.env`. Same prompt for all, temperature 0, every response cached under `experiment/cache/` by content hash, polite retry with back-off on 429/5xx.
+**Models.** Configured in `project_config.json`. Run so far: Gemini 3.5 Flash-Lite and Gemini 3 Flash (thinking off), a small and a full-size model from one family, our analogue of novice vs. expert. Claude, GPT and Llama slots exist and run if a key is present in `experiment/.env`. Same prompt for all, temperature 0, every response cached under `experiment/cache/` by content hash, polite retry with back-off on 429/5xx.
 
 **Baselines.** *Typical squares*: knows only the piece list; assigns pieces to their most frequent real-game squares (Hungarian assignment). *Random placement*: 50 random draws per board.
 
@@ -47,7 +47,7 @@ flowchart LR
 | Gemini 3.5 Flash-Lite | clear | 78.6% | 62.3% | +16.3 pp (+9.1, +23.6) |
 | Gemini 3.5 Flash-Lite | medium | 78.6% | 65.3% | +13.3 pp (+5.5, +21.4) |
 | Gemini 3.5 Flash-Lite | heavy | 74.5% | 59.2% | +15.3 pp (+9.0, +21.6) |
-| Gemini 3.5 Flash | | *run in progress* | | |
+| Gemini 3 Flash | | *run in progress* | | |
 | Typical-squares baseline (no vision) | all | 36.2% | 7.3% | +28.9 pp (+25.2, +32.7) |
 | Random placement | all | 5.9% | 6.0% | −0.1 pp (−0.3, +0.1) |
 
