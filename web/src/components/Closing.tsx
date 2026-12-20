@@ -52,11 +52,50 @@ export function Limitations() {
 }
 
 export function Footer() {
+  const links = [
+    ['#test', 'Test your brain'],
+    ['#science', 'The science'],
+    ['#results', 'Results'],
+    ['#compare', 'Brain vs. AI'],
+    ['#methods', 'Methods'],
+    ['#impact', 'Why it matters'],
+    ['#limits', 'Limitations'],
+  ]
+  const sources = [
+    ['https://doi.org/10.1016/0010-0285(73)90004-2', 'Chase & Simon (1973), Cognitive Psychology'],
+    ['https://doi.org/10.3758/BF03212414', 'Gobet & Simon (1996), Psychonomic Bulletin & Review'],
+    ['https://database.lichess.org/', 'Lichess open database (CC0)'],
+  ]
   return (
-    <footer className="border-t border-ivory-100/10 py-10 text-sm text-ivory-500">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
-        <p><span className="display text-ivory-100">{CONFIG.title}</span> · {CONFIG.subtitle}</p>
-        <p>Built for the {CONFIG.hackathon}. Sources: Simon &amp; Chase (1973); Gobet &amp; Simon (1996); Lichess open database (CC0).</p>
+    <footer className="border-t border-ivory-100/10 bg-ink-950/60 pt-12 pb-8 text-sm text-ivory-500" aria-labelledby="footer-title">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p id="footer-title" className="display text-2xl text-ivory-50">{CONFIG.title}</p>
+          <p className="mt-1 text-ivory-300">{CONFIG.subtitle}</p>
+          <p className="mt-4 max-w-md">A re-run of the 1973 Chase &amp; Simon chess-memory experiment on AI vision models, built by {CONFIG.author} for the {CONFIG.hackathon}. Every number on this page comes from the open pipeline linked below; nothing is typed in by hand.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href={CONFIG.repo_url}>Source code</a>
+            <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href={`${CONFIG.repo_url}/blob/main/FINDINGS.md`}>Findings</a>
+            <a className="rounded-full border border-ivory-100/20 px-4 py-1.5 text-ivory-100 transition hover:border-gold-400 hover:text-gold-400" href={`${CONFIG.repo_url}/tree/main/experiment/results`}>Raw results</a>
+          </div>
+        </div>
+        <nav aria-label="Footer">
+          <p className="eyebrow">On this page</p>
+          <ul className="mt-3 space-y-2">
+            {links.map(([href, t]) => <li key={href}><a className="transition hover:text-ivory-50" href={href}>{t}</a></li>)}
+          </ul>
+        </nav>
+        <div>
+          <p className="eyebrow">Sources &amp; data</p>
+          <ul className="mt-3 space-y-2">
+            {sources.map(([href, t]) => <li key={href}><a className="transition hover:text-ivory-50" href={href}>{t}</a></li>)}
+          </ul>
+          <p className="mt-4 text-xs">Positions: Lichess, CC0. Code: MIT. Model answers, scores and charts are published with the code.</p>
+        </div>
+      </div>
+      <div className="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-ivory-100/10 px-6 pt-6 text-xs">
+        <p>© {new Date().getFullYear()} {CONFIG.author}. The brain test runs in your browser; nothing is stored or tracked.</p>
+        <a className="transition hover:text-ivory-50" href="#main">Back to top ↑</a>
       </div>
     </footer>
   )
