@@ -23,8 +23,10 @@
       "heavy":  {"downscale_to": 96,  "blur": 2.0, "contrast": 0.75}
     },
     "models": [
-      {"id": "gemini",    "provider": "gemini",    "model": "gemini-3.5-flash-lite",           "env": "GEMINI_API_KEY", "label": "Gemini Flash-Lite"},
-      {"id": "gemini_flash", "provider": "gemini", "model": "gemini-3-flash-preview",          "env": "GEMINI_API_KEY", "label": "Gemini 3 Flash", "thinking_budget": 0},
+      {"id": "gemini",    "provider": "gemini",    "model": "gemini-3.5-flash-lite",           "env": "GEMINI_API_KEY", "label": "Gemini 3.5 Flash-Lite"},
+      {"id": "gemini_31", "provider": "gemini",    "model": "gemini-3.1-flash-lite",           "env": "GEMINI_API_KEY", "label": "Gemini 3.1 Flash-Lite"},
+      {"id": "gemini_flash", "provider": "gemini", "model": "gemini-3-flash-preview",          "env": "GEMINI_API_KEY", "label": "Gemini 3 Flash", "thinking_budget": 0,
+       "pilot_only": true, "max_new_calls_per_run": 20, "note": "free tier allows 20 requests/day for this model; run `python run_all.py --pilot` once a day to grow its 10-position pilot"},
       {"id": "claude",    "provider": "anthropic", "model": "claude-sonnet-5-5",           "env": "ANTHROPIC_API_KEY"},
       {"id": "openai",    "provider": "openai",    "model": "gpt-5-mini",                  "env": "OPENAI_API_KEY"},
       {"id": "groq",      "provider": "groq",      "model": "meta-llama/llama-4-scout-17b-16e-instruct", "env": "GROQ_API_KEY"}

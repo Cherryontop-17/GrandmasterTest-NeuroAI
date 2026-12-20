@@ -22,44 +22,57 @@ STAGES = ["data", "render", "models", "score", "charts", "export"]
 
 
 def stage_models(positions, pilot: bool) -> dict:
-    from grandmaster.models import ModelError, ask_model
+    from grandmaster.models import ModelError, QuotaExhausted, ask_model
     from grandmaster.render import image_path
 
     specs = model_specs()
-    subset = positions[: E["pilot_positions"]] if pilot else positions
+    pilot_ids = {p["id"] for p in positions[: E["pilot_positions"]]}
     outputs: dict[str, dict] = {}
-    run_log = {"models": [], "pilot": pilot, "n_positions": len(subset)}
+    run_log = {"models": [], "pilot": pilot, "n_positions": len(positions)}
     for spec in specs:
         mid = spec["id"]
         if not spec["key"]:
             print(f"[models] {mid}: no key in .env ({spec['env']}) -> skipped")
             run_log["models"].append({"id": mid, "model": spec["model"], "status": "skipped (no key)"})
             continue
-        print(f"[models] {mid} ({spec['model']}): {len(subset)*2*len(CONDITION_ORDER)} images")
-        outs, n_new, n_err, t0 = {}, 0, 0, time.time()
-        for pos in subset:
+        budget = int(spec.get("max_new_calls_per_run", 10**9))
+        # pilot-only models (tiny free quotas) are queried only on the pilot subset; everything else is read from cache
+        live = {p["id"] for p in positions} if pilot or not spec.get("pilot_only") else set()
+        if pilot or spec.get("pilot_only"):
+            live &= pilot_ids
+        if pilot and not spec.get("pilot_only"):
+            live = pilot_ids
+        print(f"[models] {mid} ({spec['model']}): {len(live)*2*len(CONDITION_ORDER)} live images, budget {budget if budget < 10**9 else 'unlimited'}, rest from cache")
+        outs, n_new, n_err, t0, stopped = {}, 0, 0, time.time(), None
+        for pos in positions:
             for board in ("real", "random"):
                 for cond in CONDITION_ORDER:
                     img = image_path(pos["id"], board, cond).read_bytes()
+                    cache_only = stopped is not None or pos["id"] not in live or n_new >= budget
                     try:
-                        rec = ask_model(spec, img)
-                        outs[f"{pos['id']}|{board}|{cond}"] = rec["text"]
-                        n_new += 0 if rec["cached"] else 1
+                        rec = ask_model(spec, img, cache_only=cache_only)
+                    except QuotaExhausted as ex:
+                        stopped = str(ex)
+                        print(f"    {ex}; using cache for the rest of this run")
+                        rec = ask_model(spec, img, cache_only=True)
                     except ModelError as ex:
                         n_err += 1
                         print(f"    ! {pos['id']} {board} {cond}: {ex}")
                         if n_err >= 10:
-                            print(f"[models] {mid}: too many errors, stopping this model")
-                            break
-                if n_err >= 10:
-                    break
-            if n_err >= 10:
-                break
-            done = len(outs)
-            if done % 30 == 0:
-                print(f"    {mid}: {done} done, {n_new} new calls, {time.time()-t0:.0f}s")
-        outputs[mid] = outs
-        run_log["models"].append({"id": mid, "model": spec["model"], "status": "ok", "responses": len(outs), "new_calls": n_new, "errors": n_err})
+                            stopped = "too many errors"
+                            print(f"[models] {mid}: too many errors, cache only from here")
+                        continue
+                    if rec is None:
+                        continue
+                    outs[f"{pos['id']}|{board}|{cond}"] = rec["text"]
+                    n_new += 0 if rec["cached"] else 1
+            if len(outs) and len(outs) % 30 == 0:
+                print(f"    {mid}: {len(outs)} done, {n_new} new calls, {time.time()-t0:.0f}s")
+        covered = sorted({k.split("|")[0] for k in outs})
+        if outs:
+            outputs[mid] = outs
+        run_log["models"].append({"id": mid, "model": spec["model"], "status": "ok" if outs else "no responses", "responses": len(outs), "new_calls": n_new, "errors": n_err, "positions_covered": len(covered), "stopped": stopped, "pilot_only": bool(spec.get("pilot_only"))})
+        print(f"[models] {mid}: {len(outs)} responses covering {len(covered)} positions ({n_new} new calls)")
     write_json(RESULTS / "model_outputs.json", outputs)
     write_json(RESULTS / "run_log.json", run_log)
     return outputs

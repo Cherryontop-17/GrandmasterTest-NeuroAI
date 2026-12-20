@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CONFIG } from '../lib/data'
 import { parseFen, pieceList, pieceName, score, squareName, type Placement, type Sym } from '../lib/chess'
 import { AI_MODELS, HAS_AI, HUMAN_POINTS, POSITIONS, colorFor, label } from '../lib/data'
 import { RATING_LABEL, STUDY_ENABLED, submitTrial, type Rating } from '../lib/study'
@@ -296,6 +297,7 @@ export function BrainTest() {
                 {result.pct.toFixed(0)}% <span className="text-2xl text-ivory-500">({result.correct} of {result.total} pieces)</span>
               </p>
               <Comparison yours={result.pct} boardType={revealType} />
+              <ShareCard yours={result.pct} correct={result.correct} total={result.total} boardType={revealType} />
               {STUDY_ENABLED && <StudyConsent key={`${pos.id}-${revealType}-${result.correct}`} positionId={pos.id} board={revealType} correct={result.correct} total={result.total} />}
               <p className="mt-4 text-xs text-ivory-500">Human figures: 5-second exposure, from Gobet &amp; Simon (1996) and Simon &amp; Chase (1973). AI figures: our experiment, clear images. One trial isn't a measurement, so take your number as a taste, not a verdict.</p>
             </motion.div>
@@ -309,6 +311,65 @@ export function BrainTest() {
         </div>
       )}
     </Section>
+  )
+}
+
+function drawCard(yours: number, correct: number, total: number, boardType: BoardType): HTMLCanvasElement {
+  const W = 1200, H = 630
+  const c = document.createElement('canvas')
+  c.width = W; c.height = H
+  const g = c.getContext('2d')!
+  g.fillStyle = '#120f0c'; g.fillRect(0, 0, W, H)
+  const grad = g.createRadialGradient(W * 0.85, -50, 50, W * 0.85, -50, 700)
+  grad.addColorStop(0, 'rgba(197,139,76,.35)'); grad.addColorStop(1, 'rgba(197,139,76,0)')
+  g.fillStyle = grad; g.fillRect(0, 0, W, H)
+  g.fillStyle = '#e0b98a'; g.font = '600 22px Inter, system-ui, sans-serif'; g.fillText('THE GRANDMASTER TEST  ·  5 SECONDS, THEN REBUILD THE BOARD', 60, 70)
+  g.fillStyle = '#fbf6ea'; g.font = '300 64px Fraunces, Georgia, serif'; g.fillText(boardType === 'real' ? 'Real game board' : 'Scrambled board', 60, 150)
+  const rows: { name: string; pct: number | null; colour: string }[] = [
+    { name: 'Me', pct: yours, colour: '#e9b949' },
+    ...AI_MODELS.map((m) => ({ name: label(m.id), pct: (m.accuracy.clear?.[boardType].mean ?? 0) * 100, colour: colorFor(m.id) })),
+    ...HUMAN_POINTS[boardType].slice(0, 3).map((h) => ({ name: `${h.group} (human)`, pct: h.pct, colour: '#9887ef' })),
+  ].filter((r) => r.pct != null).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0))
+  let y = 215
+  for (const r of rows) {
+    g.fillStyle = r.name === 'Me' ? '#e9b949' : '#d9c8a6'; g.font = `${r.name === 'Me' ? '600' : '400'} 26px Inter, system-ui, sans-serif`
+    g.fillText(r.name, 60, y + 22)
+    g.fillStyle = '#3a2f26'; g.fillRect(420, y, 600, 28)
+    g.fillStyle = r.colour; g.fillRect(420, y, 6 * (r.pct ?? 0), 28)
+    g.fillStyle = '#fbf6ea'; g.font = '600 26px Inter, system-ui, sans-serif'; g.textAlign = 'right'; g.fillText(`${(r.pct ?? 0).toFixed(0)}%`, 1130, y + 22); g.textAlign = 'left'
+    y += 52
+    if (y > 520) break
+  }
+  g.fillStyle = '#a99a7c'; g.font = '400 20px Inter, system-ui, sans-serif'
+  g.fillText(`${correct} of ${total} pieces on the right square  ·  ${CONFIG.repo_url.replace('https://github.com/', 'github.com/')}`, 60, 590)
+  return c
+}
+
+function ShareCard({ yours, correct, total, boardType }: { yours: number; correct: number; total: number; boardType: BoardType }) {
+  const [msg, setMsg] = useState('')
+  const download = () => {
+    const c = drawCard(yours, correct, total, boardType)
+    const a = document.createElement('a')
+    a.href = c.toDataURL('image/png'); a.download = `grandmaster-test-${yours.toFixed(0)}pct.png`; a.click()
+    setMsg('Image downloaded.')
+  }
+  const share = async () => {
+    const c = drawCard(yours, correct, total, boardType)
+    const blob: Blob | null = await new Promise((r) => c.toBlob(r, 'image/png'))
+    const file = blob ? new File([blob], 'grandmaster-test.png', { type: 'image/png' }) : null
+    const text = `I scored ${yours.toFixed(0)}% on the Grandmaster Test (${boardType === 'real' ? 'real' : 'scrambled'} board). Can you beat the AI?`
+    try {
+      if (file && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, title: CONFIG.title })
+      else if (navigator.share) await navigator.share({ text, url: location.href, title: CONFIG.title })
+      else { await navigator.clipboard.writeText(`${text} ${location.href}`); setMsg('Text copied to clipboard.') }
+    } catch { /* user cancelled */ }
+  }
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+      <button type="button" className="btn-ghost px-4 py-1.5" onClick={download}>Download “me vs. AI” image</button>
+      <button type="button" className="btn-ghost px-4 py-1.5" onClick={share}>Share</button>
+      <span className="text-xs text-ivory-500" role="status">{msg}</span>
+    </div>
   )
 }
 

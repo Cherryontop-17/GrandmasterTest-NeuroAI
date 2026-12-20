@@ -50,7 +50,8 @@ export const CONFIG = config
 export const MODEL_LABEL: Record<string, string> = {
   baseline_frequency: 'No-vision baseline',
   baseline_random: 'Random placement',
-  gemini: 'Gemini Flash-Lite',
+  gemini: 'Gemini 3.5 Flash-Lite',
+  gemini_31: 'Gemini 3.1 Flash-Lite',
   gemini_flash: 'Gemini 3 Flash',
   claude: 'Claude',
   openai: 'GPT',
@@ -58,7 +59,9 @@ export const MODEL_LABEL: Record<string, string> = {
 }
 export function label(id: string) {
   const spec = CONFIG.experiment.models.find((m) => m.id === id) as { model: string; label?: string } | undefined
-  return MODEL_LABEL[id] ?? spec?.label ?? spec?.model ?? id
+  const base = spec?.label ?? MODEL_LABEL[id] ?? spec?.model ?? id
+  const n = RESULTS.models.find((m) => m.id === id)?.accuracy.clear?.real.n
+  return n && n < RESULTS.n_positions ? `${base} (pilot, ${n} boards)` : base
 }
 export function modelName(id: string) {
   const ran = RESULTS.run_log.models?.find((m) => m.id === id)

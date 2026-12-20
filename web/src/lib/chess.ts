@@ -54,3 +54,61 @@ export function seededShuffle<T>(arr: T[], seed: number): T[] {
   }
   return a
 }
+
+/** Squares attacked by the piece on `sq` given the full placement (used for the defence relation). */
+export function attacks(p: Placement, sq: number): number[] {
+  const s = p.get(sq)
+  if (!s) return []
+  const f = sq % 8
+  const r = Math.floor(sq / 8)
+  const white = s === s.toUpperCase()
+  const out: number[] = []
+  const push = (ff: number, rr: number) => { if (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) out.push(rr * 8 + ff) }
+  const slide = (dirs: [number, number][]) => {
+    for (const [df, dr] of dirs) {
+      let ff = f + df, rr = r + dr
+      while (ff >= 0 && ff < 8 && rr >= 0 && rr < 8) {
+        out.push(rr * 8 + ff)
+        if (p.has(rr * 8 + ff)) break
+        ff += df; rr += dr
+      }
+    }
+  }
+  switch (s.toUpperCase()) {
+    case 'P': { const dr = white ? 1 : -1; push(f - 1, r + dr); push(f + 1, r + dr); break }
+    case 'N': for (const [df, dr] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]] as [number, number][]) push(f + df, r + dr); break
+    case 'K': for (const [df, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]] as [number, number][]) push(f + df, r + dr); break
+    case 'B': slide([[1, 1], [1, -1], [-1, 1], [-1, -1]]); break
+    case 'R': slide([[1, 0], [-1, 0], [0, 1], [0, -1]]); break
+    case 'Q': slide([[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]]); break
+  }
+  return out
+}
+
+/** Chunks = connected groups of same-colour pieces linked by defence (mirrors experiment/src/grandmaster/chunks.py). */
+export function chunks(p: Placement): number[][] {
+  const adj = new Map<number, Set<number>>()
+  for (const sq of p.keys()) adj.set(sq, new Set())
+  for (const [sq, s] of p) {
+    const white = s === s.toUpperCase()
+    for (const t of attacks(p, sq)) {
+      const o = p.get(t)
+      if (o && (o === o.toUpperCase()) === white) { adj.get(sq)!.add(t); adj.get(t)!.add(sq) }
+    }
+  }
+  const seen = new Set<number>()
+  const groups: number[][] = []
+  for (const sq of p.keys()) {
+    if (seen.has(sq) || adj.get(sq)!.size === 0) continue
+    const g: number[] = []
+    const stack = [sq]
+    while (stack.length) {
+      const x = stack.pop()!
+      if (seen.has(x)) continue
+      seen.add(x); g.push(x)
+      for (const y of adj.get(x)!) if (!seen.has(y)) stack.push(y)
+    }
+    groups.push(g.sort((a, b) => a - b))
+  }
+  return groups.sort((a, b) => b.length - a.length)
+}

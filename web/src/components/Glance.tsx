@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useId, useMemo, useState } from 'react'
-import { parseFen, pieceName, squareName, type Placement, type Sym } from '../lib/chess'
+import { chunks, parseFen, pieceName, squareName, type Placement, type Sym } from '../lib/chess'
 import { AI_MODELS, CONDS, COND_LABEL, POSITIONS, RECON, TYPICALITY, label, type Cond } from '../lib/data'
 import { Board, Piece } from './Board'
 import { Section } from './Section'
@@ -45,6 +45,7 @@ export function Glance() {
   const [boardType, setBoardType] = useState<BoardType>('real')
   const [model, setModel] = useState(AI_MODELS[0]?.id ?? '')
   const [level, setLevel] = useState(0)
+  const [xray, setXray] = useState(false)
   const cond: Cond = CONDS[level]
   const pos = POSITIONS[idx]
   const target = useMemo(() => parseFen(boardType === 'real' ? pos.real : pos.random), [pos, boardType])
@@ -58,6 +59,18 @@ export function Glance() {
 
   const trueMarks = new Map<number, 'correct' | 'missing'>()
   for (const [sq, s] of target) trueMarks.set(sq, pred.get(sq) === s ? 'correct' : 'missing')
+  // chunk X-ray: groups of same-colour pieces linked by defence; a group is "recalled as a unit" if every piece is right, "lost as a unit" if none is
+  const groups = useMemo(() => chunks(target), [target])
+  const CHUNK_COLOURS = ['#00a888', '#d28e05', '#9887ef', '#e24d8b', '#338ced', '#0aac23', '#eb6263', '#e76624']
+  const xrayHighlights = new Map<number, string>()
+  const groupStatus = groups.map((g) => {
+    const ok = g.filter((sq) => pred.get(sq) === target.get(sq)).length
+    return ok === g.length ? 'unit' : ok === 0 ? 'lost' : 'partial'
+  })
+  if (xray) groups.forEach((g, i) => g.forEach((sq) => xrayHighlights.set(sq, CHUNK_COLOURS[i % CHUNK_COLOURS.length] + (((sq % 8) + Math.floor(sq / 8)) % 2 === 0 ? 'cc' : '99'))))
+  const units = groupStatus.filter((x) => x === 'unit').length
+  const lost = groupStatus.filter((x) => x === 'lost').length
+  const partial = groupStatus.filter((x) => x === 'partial').length
   const aiMarks = new Map<number, 'correct' | 'wrong'>()
   for (const [sq, s] of pred) aiMarks.set(sq, target.get(sq) === s ? 'correct' : 'wrong')
 
@@ -98,6 +111,7 @@ export function Glance() {
             <datalist id={`${uid}-ticks`}>{CONDS.map((c, i) => <option key={c} value={i} label={COND_LABEL[c]} />)}</datalist>
             <div className="flex justify-between text-xs text-ivory-500" aria-hidden="true">{CONDS.map((c) => <span key={c}>{COND_LABEL[c]}</span>)}</div>
           </div>
+          <button type="button" onClick={() => setXray((x) => !x)} aria-pressed={xray} className={`rounded-full border px-4 py-1.5 text-sm transition ${xray ? 'border-gold-400 bg-gold-400 text-ink-900' : 'border-ivory-100/20 text-ivory-100 hover:border-gold-400'}`}>Chunk X-ray</button>
         </div>
 
         <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -110,8 +124,14 @@ export function Glance() {
             </div>
           </figure>
           <figure>
-            <figcaption className="mb-2 text-sm text-ivory-300">The true board <span className="text-ivory-500">· green = recalled, dashed blue = missed</span></figcaption>
-            <Board placement={target} marks={trueMarks} label="True board" coords />
+            <figcaption className="mb-2 text-sm text-ivory-300">The true board <span className="text-ivory-500">· {xray ? 'colour = chunk (pieces that guard each other)' : 'green = recalled, dashed blue = missed'}</span></figcaption>
+            <Board placement={target} marks={trueMarks} highlights={xray ? xrayHighlights : undefined} label={xray ? `True board with ${groups.length} chunks highlighted` : 'True board'} coords />
+            {xray && (
+              <p className="mt-2 text-xs text-ivory-300" aria-live="polite">
+                {groups.length} chunks of guarded pieces: <strong className="text-ivory-50">{units}</strong> recalled whole, <strong className="text-ivory-50">{partial}</strong> partly, <strong className="text-ivory-50">{lost}</strong> lost whole. A brain tends to keep or lose a chunk as one unit.
+                <span className="sr-only"> {groups.map((g, i) => `Chunk ${i + 1}: ${g.map((sq) => `${pieceName(target.get(sq)!)} ${squareName(sq)}`).join(', ')}, ${groupStatus[i] === 'unit' ? 'all recalled' : groupStatus[i] === 'lost' ? 'none recalled' : 'partly recalled'}.`).join(' ')}</span>
+              </p>
+            )}
           </figure>
           <figure>
             <figcaption className="mb-2 text-sm text-ivory-300">What the model answered <span className="text-ivory-500">· red = wrong square, gold arrow = moved to a more typical square</span></figcaption>

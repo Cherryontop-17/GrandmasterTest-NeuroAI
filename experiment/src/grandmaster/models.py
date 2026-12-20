@@ -36,6 +36,10 @@ class ModelError(RuntimeError):
     pass
 
 
+class QuotaExhausted(ModelError):
+    """The provider's daily quota is used up: stop calling this model for the rest of the run."""
+
+
 def _cache_key(provider: str, model: str, prompt: str, image: bytes) -> Path:
     h = hashlib.sha256()
     h.update(f"{provider}|{model}|{prompt}|".encode())
@@ -132,8 +136,8 @@ def _throttle(provider: str) -> None:
     _last_call[provider] = time.time()
 
 
-def ask_model(spec: dict, image: bytes, prompt: str | None = None) -> dict:
-    """Return {"text", "cached", "latency_s", "model", "provider", "error"?}."""
+def ask_model(spec: dict, image: bytes, prompt: str | None = None, cache_only: bool = False) -> dict | None:
+    """Return {"text", "cached", "latency_s", "model", "provider"}; with cache_only, None when not cached."""
     prompt = prompt or E["prompt"]
     provider, model, key = spec["provider"], spec["model"], spec["key"]
     cpath = _cache_key(provider, model, prompt, image)
@@ -141,6 +145,8 @@ def ask_model(spec: dict, image: bytes, prompt: str | None = None) -> dict:
         d = json.loads(cpath.read_text(encoding="utf-8"))
         d["cached"] = True
         return d
+    if cache_only:
+        return None
     if not key:
         raise ModelError(f"no API key for {provider} ({spec['env']})")
 
@@ -176,6 +182,8 @@ def ask_model(spec: dict, image: bytes, prompt: str | None = None) -> dict:
             cpath.write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
             rec["cached"] = False
             return rec
+        if r.status_code == 429 and ("per day" in r.text.lower() or "perday" in r.text.lower()):
+            raise QuotaExhausted(f"{provider}/{model}: daily free-tier quota exhausted")
         if r.status_code in (429, 500, 502, 503, 504, 529):
             retry_after = r.headers.get("Retry-After")
             wait = float(retry_after) if retry_after and retry_after.replace(".", "").isdigit() else delay
