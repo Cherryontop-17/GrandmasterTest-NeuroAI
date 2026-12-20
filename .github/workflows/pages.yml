@@ -29,3 +29,5 @@ jobs:
           publish_dir: web/dist
           publish_branch: gh-pages
           force_orphan: true
+          user_name: Charishya
+          user_email: 238586321+Cherryontop-17@users.noreply.github.com
