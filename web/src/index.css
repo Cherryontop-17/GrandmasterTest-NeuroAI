@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-chess: "Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif;
+
+  /* walnut + ivory palette */
+  --color-ink-950: #0c0a08;
+  --color-ink-900: #120f0c;
+  --color-ink-800: #1b1612;
+  --color-ink-700: #27201a;
+  --color-ink-600: #3a2f26;
+  --color-ivory-50: #fbf6ea;
+  --color-ivory-100: #f3e9d2;
+  --color-ivory-300: #d9c8a6;
+  --color-ivory-500: #a99a7c;
+  --color-wood-300: #e0b98a;
+  --color-wood-400: #c58b4c;
+  --color-wood-500: #a9703a;
+  --color-wood-700: #6e4523;
+  --color-gold-400: #e9b949;
+
+  /* chart series, colour-blind safe order (dark-surface steps) */
+  --color-series-real: #338ced;
+  --color-series-random: #e76624;
+  --color-series-3: #00a888;
+  --color-series-4: #d28e05;
+  --color-series-5: #e24d8b;
+  --color-series-6: #0aac23;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  @apply bg-ink-900 text-ivory-100 font-sans antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(197, 139, 76, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(51, 140, 237, 0.07), transparent 60%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.display { font-family: var(--font-display); font-variation-settings: "opsz" 144; letter-spacing: -0.015em; }
+.eyebrow { @apply text-xs uppercase tracking-[0.22em] text-wood-300 font-medium; }
+.prose-ivory p { @apply text-ivory-300 leading-relaxed; }
+.card { @apply rounded-2xl border border-ivory-100/10 bg-ink-800/70 backdrop-blur-sm; }
+.btn-primary { @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 bg-ivory-100 text-ink-900 hover:bg-gold-400; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 border border-ivory-100/25 text-ivory-100 hover:border-ivory-100/60; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+table.data { @apply w-full text-sm; }
+table.data th { @apply text-left font-medium text-ivory-300 py-1.5 pr-4 border-b border-ivory-100/10; }
+table.data td { @apply py-1.5 pr-4 border-b border-ivory-100/5 tabular-nums; }
+
+.recharts-tooltip-wrapper:focus { outline: none; }

@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "id": "gemini",
+      "model": "gemini-2.5-flash",
+      "status": "skipped (no key)"
+    },
+    {
+      "id": "claude",
+      "model": "claude-sonnet-5-5",
+      "status": "skipped (no key)"
+    },
+    {
+      "id": "openai",
+      "model": "gpt-5-mini",
+      "status": "skipped (no key)"
+    },
+    {
+      "id": "groq",
+      "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+      "status": "skipped (no key)"
+    }
+  ],
+  "pilot": false,
+  "n_positions": 60
+}

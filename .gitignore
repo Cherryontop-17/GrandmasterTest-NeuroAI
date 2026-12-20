@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+experiment/cache/
+experiment/data/raw/*.zst
+web/node_modules/
+web/dist/
+.pytest_cache/

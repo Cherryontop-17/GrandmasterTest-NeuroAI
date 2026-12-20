@@ -1,0 +1,27 @@
+{
+  "image_size_px": 512,
+  "board_colours": {
+    "light": "#F0D9B5",
+    "dark": "#B58863"
+  },
+  "font": "DejaVu Sans (bundled), Unicode chess glyphs U+2654-265F",
+  "orientation": "white at bottom, a1 bottom-left, no coordinates",
+  "conditions": {
+    "clear": {
+      "downscale_to": 512,
+      "blur": 0.0,
+      "contrast": 1.0
+    },
+    "medium": {
+      "downscale_to": 160,
+      "blur": 1.0,
+      "contrast": 0.9
+    },
+    "heavy": {
+      "downscale_to": 96,
+      "blur": 2.0,
+      "contrast": 0.75
+    }
+  },
+  "degradation_pipeline": "LANCZOS downscale -> BILINEAR upscale -> GaussianBlur(radius) -> Contrast(factor)"
+}

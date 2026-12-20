@@ -1,0 +1,318 @@
+{
+  "conditions": [
+    "clear",
+    "medium",
+    "heavy"
+  ],
+  "condition_settings": {
+    "clear": {
+      "downscale_to": 512,
+      "blur": 0.0,
+      "contrast": 1.0
+    },
+    "medium": {
+      "downscale_to": 160,
+      "blur": 1.0,
+      "contrast": 0.9
+    },
+    "heavy": {
+      "downscale_to": 96,
+      "blur": 2.0,
+      "contrast": 0.75
+    }
+  },
+  "models": [
+    {
+      "id": "baseline_frequency",
+      "accuracy": {
+        "clear": {
+          "real": {
+            "mean": 0.362,
+            "lo": 0.3242,
+            "hi": 0.4022,
+            "n": 60
+          },
+          "random": {
+            "mean": 0.0725,
+            "lo": 0.0571,
+            "hi": 0.0888,
+            "n": 60
+          }
+        },
+        "medium": {
+          "real": {
+            "mean": 0.362,
+            "lo": 0.3242,
+            "hi": 0.4022,
+            "n": 60
+          },
+          "random": {
+            "mean": 0.0725,
+            "lo": 0.0571,
+            "hi": 0.0888,
+            "n": 60
+          }
+        },
+        "heavy": {
+          "real": {
+            "mean": 0.362,
+            "lo": 0.3242,
+            "hi": 0.4022,
+            "n": 60
+          },
+          "random": {
+            "mean": 0.0725,
+            "lo": 0.0571,
+            "hi": 0.0888,
+            "n": 60
+          }
+        }
+      },
+      "gap": {
+        "clear": {
+          "mean": 0.2895,
+          "lo": 0.252,
+          "hi": 0.3265,
+          "n": 60,
+          "wilcoxon_p": 0.0
+        },
+        "medium": {
+          "mean": 0.2895,
+          "lo": 0.252,
+          "hi": 0.3265,
+          "n": 60,
+          "wilcoxon_p": 0.0
+        },
+        "heavy": {
+          "mean": 0.2895,
+          "lo": 0.252,
+          "hi": 0.3265,
+          "n": 60,
+          "wilcoxon_p": 0.0
+        }
+      },
+      "normalization": {
+        "clear": {
+          "mean": 0.9792,
+          "lo": 0.9779,
+          "hi": 0.9805,
+          "n": 60,
+          "chance": 0.559,
+          "t_p": 0.0,
+          "top_quartile_share": 1.0,
+          "top_quartile_chance": 0.25,
+          "n_wrong_placements": 1215
+        },
+        "medium": {
+          "mean": 0.9792,
+          "lo": 0.9779,
+          "hi": 0.9805,
+          "n": 60,
+          "chance": 0.559,
+          "t_p": 0.0,
+          "top_quartile_share": 1.0,
+          "top_quartile_chance": 0.25,
+          "n_wrong_placements": 1215
+        },
+        "heavy": {
+          "mean": 0.9792,
+          "lo": 0.9779,
+          "hi": 0.9805,
+          "n": 60,
+          "chance": 0.559,
+          "t_p": 0.0,
+          "top_quartile_share": 1.0,
+          "top_quartile_chance": 0.25,
+          "n_wrong_placements": 1215
+        }
+      },
+      "validity": {
+        "clear": {
+          "real": 1.0,
+          "random": 1.0
+        },
+        "medium": {
+          "real": 1.0,
+          "random": 1.0
+        },
+        "heavy": {
+          "real": 1.0,
+          "random": 1.0
+        }
+      },
+      "gap_trend": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "n": 60,
+        "wilcoxon_p": null,
+        "slope_per_level": {
+          "mean": -5.955097049646826e-18,
+          "lo": -1.3145889461792844e-17,
+          "hi": 8.11761065108555e-19,
+          "n": 60
+        }
+      }
+    },
+    {
+      "id": "baseline_random",
+      "accuracy": {
+        "clear": {
+          "real": {
+            "mean": 0.0588,
+            "lo": 0.0555,
+            "hi": 0.062,
+            "n": 60
+          },
+          "random": {
+            "mean": 0.06,
+            "lo": 0.0563,
+            "hi": 0.0636,
+            "n": 60
+          }
+        },
+        "medium": {
+          "real": {
+            "mean": 0.0593,
+            "lo": 0.0563,
+            "hi": 0.0623,
+            "n": 60
+          },
+          "random": {
+            "mean": 0.0606,
+            "lo": 0.0579,
+            "hi": 0.0633,
+            "n": 60
+          }
+        },
+        "heavy": {
+          "real": {
+            "mean": 0.0598,
+            "lo": 0.0567,
+            "hi": 0.0629,
+            "n": 60
+          },
+          "random": {
+            "mean": 0.0581,
+            "lo": 0.0549,
+            "hi": 0.0611,
+            "n": 60
+          }
+        }
+      },
+      "gap": {
+        "clear": {
+          "mean": -0.0012,
+          "lo": -0.0034,
+          "hi": 0.0009,
+          "n": 60,
+          "wilcoxon_p": 0.4417
+        },
+        "medium": {
+          "mean": -0.0013,
+          "lo": -0.0035,
+          "hi": 0.0008,
+          "n": 60,
+          "wilcoxon_p": 0.3423
+        },
+        "heavy": {
+          "mean": 0.0017,
+          "lo": -0.0004,
+          "hi": 0.0038,
+          "n": 60,
+          "wilcoxon_p": 0.0679
+        }
+      },
+      "normalization": {
+        "clear": {
+          "mean": 0.4934,
+          "lo": 0.491,
+          "hi": 0.4958,
+          "n": 60,
+          "chance": 0.559,
+          "t_p": 0.0,
+          "top_quartile_share": null,
+          "top_quartile_chance": 0.25,
+          "n_wrong_placements": 0
+        },
+        "medium": {
+          "mean": 0.4949,
+          "lo": 0.4921,
+          "hi": 0.4974,
+          "n": 60,
+          "chance": 0.559,
+          "t_p": 0.0,
+          "top_quartile_share": null,
+          "top_quartile_chance": 0.25,
+          "n_wrong_placements": 0
+        },
+        "heavy": {
+          "mean": 0.4952,
+          "lo": 0.4925,
+          "hi": 0.4978,
+          "n": 60,
+          "chance": 0.559,
+          "t_p": 0.0,
+          "top_quartile_share": null,
+          "top_quartile_chance": 0.25,
+          "n_wrong_placements": 0
+        }
+      },
+      "validity": {
+        "clear": {
+          "real": 1.0,
+          "random": 1.0
+        },
+        "medium": {
+          "real": 1.0,
+          "random": 1.0
+        },
+        "heavy": {
+          "real": 1.0,
+          "random": 1.0
+        }
+      },
+      "gap_trend": {
+        "mean": 0.0029,
+        "lo": -0.0001,
+        "hi": 0.0061,
+        "n": 60,
+        "wilcoxon_p": 0.0429,
+        "slope_per_level": {
+          "mean": 0.0014671166279814818,
+          "lo": 1.7251361753204593e-05,
+          "hi": 0.003000264573581321,
+          "n": 60
+        }
+      }
+    }
+  ],
+  "n_positions": 60,
+  "run_log": {
+    "models": [
+      {
+        "id": "gemini",
+        "model": "gemini-2.5-flash",
+        "status": "skipped (no key)"
+      },
+      {
+        "id": "claude",
+        "model": "claude-sonnet-5-5",
+        "status": "skipped (no key)"
+      },
+      {
+        "id": "openai",
+        "model": "gpt-5-mini",
+        "status": "skipped (no key)"
+      },
+      {
+        "id": "groq",
+        "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "status": "skipped (no key)"
+      }
+    ],
+    "pilot": false,
+    "n_positions": 60
+  },
+  "prompt": "This image shows a chess position on a standard board. White is at the bottom, so the bottom-left square is a1 and the top-right square is h8. Reconstruct the position exactly. Reply with ONLY the piece-placement field of a FEN string (the first field, ranks 8 to 1 separated by '/', uppercase for White, lowercase for Black, digits for empty squares). No other text."
+}

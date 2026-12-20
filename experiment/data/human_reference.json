@@ -1,0 +1,69 @@
+{
+  "note": "Published human results, quoted verbatim from the source PDFs we read. Percentages are of pieces correctly replaced after a brief (about 5 s) view. Anything we could not read directly is marked TODO: VERIFY.",
+  "sources": [
+    {
+      "key": "simon_chase_1973",
+      "citation": "Simon, H. A., & Chase, W. G. (1973). Skill in chess. American Scientist, 61(4), 394-403.",
+      "verified": true,
+      "quotes": [
+        {
+          "page": "394-395",
+          "text": "Grandmasters and masters were able to reproduce, with almost perfect accuracy (about 93% correct), positions containing about 25 pieces. There was a quite sharp drop-off in performance somewhere near the boundary between players classified as masters, who did nearly as well as grandmasters, and players classified as experts, who did significantly worse (about 72%). Good amateurs (Class A players in the American rating scheme) could replace only about half the pieces in the same positions, and novice players (from our own experiments) could recall only about eight pieces (about 33%)."
+        },
+        {
+          "page": "395",
+          "text": "We went one step further: we took the same pieces that were used in the previous experiment, but now constructed random positions with them. Under the same conditions, all players, from master to novice, recalled only about three or four pieces on the average—performing significantly more poorly here than the novice did on the real positions."
+        }
+      ],
+      "figures": [
+        {"group": "Grandmaster / Master", "board": "real", "pct": 93, "basis": "about 93% correct, ~25 pieces"},
+        {"group": "Expert", "board": "real", "pct": 72, "basis": "about 72%"},
+        {"group": "Class A", "board": "real", "pct": 50, "basis": "about half the pieces"},
+        {"group": "Novice", "board": "real", "pct": 33, "basis": "about eight pieces (about 33%)"},
+        {"group": "All levels", "board": "random", "pct": 14, "basis": "about three or four pieces of ~25 (3.5/25 = 14%); the paper gives pieces, not a percentage"}
+      ]
+    },
+    {
+      "key": "chase_simon_1973",
+      "citation": "Chase, W. G., & Simon, H. A. (1973). Perception in chess. Cognitive Psychology, 4(1), 55-81.",
+      "verified": false,
+      "quotes": [],
+      "figures": [],
+      "todo": "TODO: VERIFY - the original Cognitive Psychology paper (3 subjects: master, Class A, beginner; 5-second exposure; middle-game positions with 24-26 pieces; 8 random positions). Our scanned copy had no readable text layer; the companion American Scientist article above reports the same programme of experiments."
+    },
+    {
+      "key": "gobet_simon_1996_templates",
+      "citation": "Gobet, F., & Simon, H. A. (1996). Templates in chess memory: A mechanism for recalling several boards. Cognitive Psychology, 31(1), 1-40.",
+      "verified": true,
+      "quotes": [
+        {
+          "page": "Experiment 1, Results",
+          "text": "Random positions. Masters were somewhat better than the others in the recall of random boards (mean percentage for Masters = 21, SD = 4.6; for Experts = 16, SD = 5.0; for Class A players = 12, SD = 5.0). Masters placed correctly about five pieces, Experts about four, and Class A players about three. The differences are not, however, significant at the .05 level: F(2,10) = 3.46, ns."
+        },
+        {
+          "page": "Experiment 2, Results",
+          "text": "With one game position to recall, Masters got an average of 92.3% correct and Experts an average of 64.5%; results consistent with experiment 1. With one random position, the Masters' average was 21.1% and the Experts' was 17.7%; also consistent with experiment 1."
+        },
+        {
+          "page": "Experiment 2, Design and Procedure",
+          "text": "Subjects received first, presented individually for 5 s each, five game positions and five random positions."
+        }
+      ],
+      "figures": [
+        {"group": "Master", "board": "real", "pct": 92.3},
+        {"group": "Expert", "board": "real", "pct": 64.5},
+        {"group": "Master", "board": "random", "pct": 21.1},
+        {"group": "Expert", "board": "random", "pct": 17.7},
+        {"group": "Class A", "board": "random", "pct": 12}
+      ]
+    },
+    {
+      "key": "gobet_simon_1996_random",
+      "citation": "Gobet, F., & Simon, H. A. (1996). Recall of rapidly presented random chess positions is a function of skill. Psychonomic Bulletin & Review, 3(2), 159-163.",
+      "verified": false,
+      "quotes": [],
+      "figures": [],
+      "todo": "TODO: VERIFY - this review of 13 experiments concludes that strong players keep a small but reliable advantage on random positions. We could not read its Table 1; the Templates paper above (same authors, same year) gives the concrete Master/Expert/Class A random-board percentages we use."
+    }
+  ]
+}

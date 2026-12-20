@@ -1,0 +1,34 @@
+{
+  "title": "The Grandmaster Test",
+  "subtitle": "Does AI remember like a human brain?",
+  "tagline": "We ran the 1973 Chase & Simon chess-memory experiment on AI vision models.",
+  "hackathon": "NeuroAI Hackathon (Devpost)",
+  "deadline": "2026-12-27T23:45:00-05:00",
+  "repo_url": "https://github.com/Cherryontop-17/GrandmasterTest-NeuroAI",
+  "author": "A high-school researcher",
+  "experiment": {
+    "seed": 20261219,
+    "n_positions": 60,
+    "min_pieces": 16,
+    "max_pieces": 26,
+    "min_elo": 1800,
+    "ply_range": [30, 70],
+    "lichess_file": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst",
+    "frequency_games": 1500,
+    "pilot_positions": 10,
+    "image_size": 512,
+    "conditions": {
+      "clear":  {"downscale_to": 512, "blur": 0.0, "contrast": 1.0},
+      "medium": {"downscale_to": 160, "blur": 1.0, "contrast": 0.9},
+      "heavy":  {"downscale_to": 96,  "blur": 2.0, "contrast": 0.75}
+    },
+    "models": [
+      {"id": "gemini",    "provider": "gemini",    "model": "gemini-3.5-flash-lite",           "env": "GEMINI_API_KEY", "label": "Gemini Flash-Lite"},
+      {"id": "gemini_flash", "provider": "gemini", "model": "gemini-3.5-flash",                "env": "GEMINI_API_KEY", "label": "Gemini Flash", "thinking_budget": 0},
+      {"id": "claude",    "provider": "anthropic", "model": "claude-sonnet-5-5",           "env": "ANTHROPIC_API_KEY"},
+      {"id": "openai",    "provider": "openai",    "model": "gpt-5-mini",                  "env": "OPENAI_API_KEY"},
+      {"id": "groq",      "provider": "groq",      "model": "meta-llama/llama-4-scout-17b-16e-instruct", "env": "GROQ_API_KEY"}
+    ],
+    "prompt": "This image shows a chess position on a standard board. White is at the bottom, so the bottom-left square is a1 and the top-right square is h8. Reconstruct the position exactly. Reply with ONLY the piece-placement field of a FEN string (the first field, ranks 8 to 1 separated by '/', uppercase for White, lowercase for Black, digits for empty squares). No other text."
+  }
+}

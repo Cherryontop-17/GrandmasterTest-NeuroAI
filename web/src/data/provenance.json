@@ -1,0 +1,27 @@
+{
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst",
+  "licence": "CC0 (Lichess open database)",
+  "sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635",
+  "filters": {
+    "min_elo_both_players": 1800,
+    "exclude_events_containing": "Bullet",
+    "ply_range": [
+      30,
+      70
+    ],
+    "piece_count_range": [
+      16,
+      26
+    ],
+    "one_position_per_game": true
+  },
+  "seed": 20261219,
+  "games_scanned": 42172,
+  "frequency_games": 1500,
+  "frequency_positions": 76637,
+  "random_control_constraints": [
+    "same multiset of pieces as the matched real position",
+    "no pawns on ranks 1 or 8",
+    "kings not on adjacent squares"
+  ]
+}
