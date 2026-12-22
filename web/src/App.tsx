@@ -1,3 +1,4 @@
+import { Assistant } from './components/Assistant'
 import { BrainSide } from './components/BrainSide'
 import { BrainTest } from './components/BrainTest'
 import { Compare } from './components/Compare'
@@ -31,6 +32,7 @@ export default function App() {
         <Limitations />
       </main>
       <Footer />
+      <Assistant />
     </>
   )
 }

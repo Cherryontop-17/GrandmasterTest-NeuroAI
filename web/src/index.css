@@ -72,3 +72,37 @@ table.data td { @apply py-1.5 pr-4 border-b border-ivory-100/5 tabular-nums; }
 /* first-visit welcome: auto-dismiss countdown */
 @keyframes welcome-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .welcome-bar { transform-origin: left; animation: welcome-fill linear forwards; }
+
+/* ---- theming: chart helpers and the light palette ---- */
+:root {
+  --grid-line: rgba(243, 233, 210, 0.08);
+  --hair-line: rgba(243, 233, 210, 0.15);
+  --cursor-fill: rgba(243, 233, 210, 0.05);
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+  --color-ink-950: #fffdf7;
+  --color-ink-900: #f7f0e1;
+  --color-ink-800: #efe4cc;
+  --color-ink-700: #e3d4b5;
+  --color-ink-600: #c9b690;
+  --color-ivory-50: #17120e;
+  --color-ivory-100: #241c15;
+  --color-ivory-300: #4b3c2e;
+  --color-ivory-500: #776650;
+  --color-wood-300: #8a531f;
+  --color-wood-400: #a3652c;
+  --color-gold-400: #a2720c;
+  --grid-line: rgba(36, 28, 21, 0.1);
+  --hair-line: rgba(36, 28, 21, 0.18);
+  --cursor-fill: rgba(36, 28, 21, 0.05);
+}
+html.light body {
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(197, 139, 76, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(51, 140, 237, 0.08), transparent 60%);
+}
+html.light .btn-primary { @apply bg-ink-600 text-ivory-50; }
+html.light .btn-primary:hover { background-color: var(--color-gold-400); color: #fff; }
+html.light .card { box-shadow: 0 1px 2px rgba(36, 28, 21, 0.06); }

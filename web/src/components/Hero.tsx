@@ -116,7 +116,7 @@ function CountdownRing({ running }: { running: boolean }) {
   const c = 2 * Math.PI * r
   return (
     <svg width={56} height={56} viewBox="0 0 48 48" className="drop-shadow-lg">
-      <circle cx={24} cy={24} r={r} fill="#1b1612" stroke="rgba(243,233,210,.15)" strokeWidth={4} />
+      <circle cx={24} cy={24} r={r} fill="var(--color-ink-800)" stroke="var(--hair-line)" strokeWidth={4} />
       <motion.circle
         cx={24}
         cy={24}
@@ -131,7 +131,7 @@ function CountdownRing({ running }: { running: boolean }) {
         transition={{ duration: running ? SHOW_MS / 1000 : 0.3, ease: 'linear' }}
         transform="rotate(-90 24 24)"
       />
-      <text x={24} y={28} textAnchor="middle" fontSize={12} fontWeight={600} fill="#f3e9d2" fontFamily="var(--font-sans)">
+      <text x={24} y={28} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--color-ivory-100)" fontFamily="var(--font-sans)">
         {running ? '5s' : '?'}
       </text>
     </svg>

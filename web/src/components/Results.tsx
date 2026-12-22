@@ -3,9 +3,9 @@ import { Area, Bar, BarChart, CartesianGrid, ComposedChart, ErrorBar, Legend, Li
 import { AI_MODELS, CONDS, COND_LABEL, HAS_AI, HEATMAPS, HUMAN, RESULTS, colorFor, label, modelName, pct, pp, type Cond } from '../lib/data'
 import { DataTable, Section } from './Section'
 
-const GRID = 'rgba(243,233,210,.08)'
-const TICK = { fill: '#a99a7c', fontSize: 12 }
-const tooltipStyle = { background: '#1b1612', border: '1px solid rgba(243,233,210,.15)', borderRadius: 10, color: '#f3e9d2', fontSize: 13 }
+const GRID = 'var(--grid-line)'
+const TICK = { fill: 'var(--color-ivory-500)', fontSize: 12 }
+const tooltipStyle = { background: 'var(--color-ink-800)', border: '1px solid var(--hair-line)', borderRadius: 10, color: 'var(--color-ivory-100)', fontSize: 13 }
 
 export function Results() {
   return (
@@ -62,7 +62,7 @@ function AccuracyChart() {
             <CartesianGrid stroke={GRID} vertical={false} />
             <XAxis dataKey="name" tick={TICK} axisLine={false} tickLine={false} interval={0} />
             <YAxis domain={[0, 100]} tick={TICK} axisLine={false} tickLine={false} unit="%" />
-            <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(243,233,210,.05)' }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
+            <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'var(--cursor-fill)' }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
             <Legend wrapperStyle={{ color: '#d9c8a6', fontSize: 13 }} />
             <Bar dataKey="real" name="Real game boards" fill="#338ced" radius={[4, 4, 0, 0]}>
               <ErrorBar dataKey="realErr" width={4} stroke="#f3e9d2" strokeWidth={1} />
@@ -213,7 +213,7 @@ function ChunkPanel() {
               <CartesianGrid stroke={GRID} vertical={false} />
               <XAxis dataKey="name" tick={TICK} axisLine={false} tickLine={false} interval={0} />
               <YAxis domain={[0, 100]} tick={TICK} axisLine={false} tickLine={false} unit="%" />
-              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'rgba(243,233,210,.05)' }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
+              <Tooltip contentStyle={tooltipStyle} cursor={{ fill: 'var(--cursor-fill)' }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
               <Legend wrapperStyle={{ color: '#d9c8a6', fontSize: 13 }} />
               <Bar dataKey="chunked" name="Pieces in a chunk (guarded or guarding)" fill="#00a888" radius={[4, 4, 0, 0]}>
                 <ErrorBar dataKey="chunkedErr" width={4} stroke="#f3e9d2" strokeWidth={1} />

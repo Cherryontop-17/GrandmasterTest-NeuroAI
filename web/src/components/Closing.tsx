@@ -1,5 +1,6 @@
 import { CONFIG } from '../lib/data'
 import { Section } from './Section'
+import { ThemeToggle } from './ThemeToggle'
 import { TourButton } from './Tour'
 
 export function Impact() {
@@ -119,6 +120,7 @@ export function Nav() {
           <ul className="hidden gap-4 text-sm text-ivory-300 lg:flex">
             {links.map(([h, t]) => <li key={h}><a href={h} className="hover:text-ivory-50">{t}</a></li>)}
           </ul>
+          <ThemeToggle />
           <TourButton className="rounded-full border border-gold-400/50 px-3 py-1 text-sm text-gold-400 transition hover:bg-gold-400 hover:text-ink-900" />
         </div>
       </nav>

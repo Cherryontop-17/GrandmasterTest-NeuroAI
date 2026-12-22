@@ -51,11 +51,11 @@ export function HumanStudy() {
             <div className="mt-4 h-72" role="img" aria-label="Scatter chart: mean human score per board against position number, blue for real boards and orange for scrambled; the dashed lines are the AI's averages. Data table below.">
               <ResponsiveContainer>
                 <ScatterChart margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
-                  <CartesianGrid stroke="rgba(243,233,210,.08)" />
-                  <XAxis dataKey="idx" type="number" name="Position" domain={[0, POSITIONS.length - 1]} tick={{ fill: '#a99a7c', fontSize: 12 }} tickFormatter={(v) => POSITIONS[v]?.id ?? ''} axisLine={false} tickLine={false} />
-                  <YAxis dataKey="mean_pct" type="number" domain={[0, 100]} unit="%" tick={{ fill: '#a99a7c', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid stroke="var(--grid-line)" />
+                  <XAxis dataKey="idx" type="number" name="Position" domain={[0, POSITIONS.length - 1]} tick={{ fill: 'var(--color-ivory-500)', fontSize: 12 }} tickFormatter={(v) => POSITIONS[v]?.id ?? ''} axisLine={false} tickLine={false} />
+                  <YAxis dataKey="mean_pct" type="number" domain={[0, 100]} unit="%" tick={{ fill: 'var(--color-ivory-500)', fontSize: 12 }} axisLine={false} tickLine={false} />
                   <ZAxis dataKey="n" range={[40, 200]} name="trials" />
-                  <Tooltip contentStyle={{ background: '#1b1612', border: '1px solid rgba(243,233,210,.15)', borderRadius: 10, color: '#f3e9d2', fontSize: 13 }} formatter={(v, name) => (name === 'Position' ? POSITIONS[Number(v)]?.id : v)} />
+                  <Tooltip contentStyle={{ background: 'var(--color-ink-800)', border: '1px solid var(--hair-line)', borderRadius: 10, color: 'var(--color-ivory-100)', fontSize: 13 }} formatter={(v, name) => (name === 'Position' ? POSITIONS[Number(v)]?.id : v)} />
                   {m && <ReferenceLine y={(m.accuracy.clear?.real.mean ?? 0) * 100} stroke="#338ced" strokeDasharray="4 4" label={{ value: `${label(m.id)} real`, fill: '#338ced', fontSize: 11, position: 'insideTopRight' }} />}
                   {m && <ReferenceLine y={(m.accuracy.clear?.random.mean ?? 0) * 100} stroke="#e76624" strokeDasharray="4 4" label={{ value: `${label(m.id)} scrambled`, fill: '#e76624', fontSize: 11, position: 'insideBottomRight' }} />}
                   <Scatter data={points} />
