@@ -57,6 +57,7 @@ const YEAR = new Date().getFullYear()
 
 export function Footer() {
   const links = [
+    ['#start', 'Start here'],
     ['#test', 'Test your brain'],
     ['#science', 'The science'],
     ['#brain', 'Brain vs. model'],

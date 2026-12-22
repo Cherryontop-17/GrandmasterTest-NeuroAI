@@ -9,6 +9,7 @@ import { HumanStudy } from './components/HumanStudy'
 import { Methods } from './components/Methods'
 import { Results } from './components/Results'
 import { Science } from './components/Science'
+import { StartHere } from './components/StartHere'
 import { Welcome } from './components/Welcome'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <StartHere />
         <BrainTest />
         <Science />
         <BrainSide />
