@@ -17,11 +17,11 @@ const STOPS: { id: string; seconds: number; caption: string }[] = [
 ]
 const TOTAL = STOPS.reduce((a, s) => a + s.seconds, 0)
 
-export function TourButton({ className = 'btn-ghost' }: { className?: string }) {
+export function TourButton({ className = 'btn-ghost', compact = false }: { className?: string; compact?: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog">▶ {TOTAL}-second tour</button>
+      <button type="button" className={className} onClick={() => setOpen(true)} aria-haspopup="dialog" title={`${TOTAL}-second tour`}>▶ {compact ? 'Tour' : `${TOTAL}-second tour`}</button>
       {open && createPortal(<Tour onClose={() => setOpen(false)} />, document.body)}
     </>
   )
