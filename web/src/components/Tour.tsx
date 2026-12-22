@@ -36,7 +36,7 @@ function pickVoice(): SpeechSynthesisVoice | null {
   return voices.find((v) => v.localService) ?? voices[0] ?? null
 }
 
-function Tour({ onClose }: { onClose: () => void }) {
+export function Tour({ onClose }: { onClose: () => void }) {
   const reduce = useReducedMotion()
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)

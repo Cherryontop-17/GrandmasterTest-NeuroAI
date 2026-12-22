@@ -9,10 +9,12 @@ import { Launchpad } from './components/Launchpad'
 import { Methods } from './components/Methods'
 import { Results } from './components/Results'
 import { Science } from './components/Science'
+import { Welcome } from './components/Welcome'
 
 export default function App() {
   return (
     <>
+      <Welcome />
       <Nav />
       <main id="main">
         <Hero />

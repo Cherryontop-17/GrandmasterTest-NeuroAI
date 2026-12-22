@@ -68,3 +68,7 @@ table.data th { @apply text-left font-medium text-ivory-300 py-1.5 pr-4 border-b
 table.data td { @apply py-1.5 pr-4 border-b border-ivory-100/5 tabular-nums; }
 
 .recharts-tooltip-wrapper:focus { outline: none; }
+
+/* first-visit welcome: auto-dismiss countdown */
+@keyframes welcome-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.welcome-bar { transform-origin: left; animation: welcome-fill linear forwards; }
