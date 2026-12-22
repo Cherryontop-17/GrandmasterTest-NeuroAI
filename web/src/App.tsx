@@ -5,6 +5,7 @@ import { Footer, Impact, Limitations, Nav } from './components/Closing'
 import { Glance } from './components/Glance'
 import { Hero } from './components/Hero'
 import { HumanStudy } from './components/HumanStudy'
+import { Launchpad } from './components/Launchpad'
 import { Methods } from './components/Methods'
 import { Results } from './components/Results'
 import { Science } from './components/Science'
@@ -15,6 +16,7 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <Launchpad />
         <BrainTest />
         <Science />
         <BrainSide />

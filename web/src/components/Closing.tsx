@@ -56,6 +56,7 @@ const YEAR = new Date().getFullYear()
 
 export function Footer() {
   const links = [
+    ['#launch', 'Launchpad'],
     ['#test', 'Test your brain'],
     ['#science', 'The science'],
     ['#brain', 'Brain vs. model'],
@@ -108,7 +109,7 @@ export function Footer() {
 }
 
 export function Nav() {
-  const links = [['#test', 'Try it'], ['#science', 'Science'], ['#brain', 'Brain side'], ['#results', 'Results'], ['#glance', 'Glance'], ['#compare', 'Brain vs AI'], ['#methods', 'Methods'], ['#impact', 'Impact'], ['#limits', 'Limits']]
+  const links = [['#launch', 'Start'], ['#test', 'Try it'], ['#science', 'Science'], ['#brain', 'Brain side'], ['#results', 'Results'], ['#glance', 'Glance'], ['#compare', 'Brain vs AI'], ['#methods', 'Methods'], ['#impact', 'Impact'], ['#limits', 'Limits']]
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-ivory-100/5 bg-ink-900/70 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-gold-400 focus:px-3 focus:py-1 focus:text-ink-900">Skip to content</a>

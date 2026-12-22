@@ -5,8 +5,16 @@
       "model": "gemini-3.5-flash-lite",
       "status": "ok",
       "responses": 360,
-      "new_calls": 359,
+      "new_calls": 0,
       "errors": 0
+    },
+    {
+      "id": "gemini_flash",
+      "model": "gemini-3-flash-preview",
+      "status": "ok",
+      "responses": 30,
+      "new_calls": 30,
+      "errors": 10
     },
     {
       "id": "claude",
