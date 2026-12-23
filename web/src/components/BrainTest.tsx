@@ -197,7 +197,7 @@ export function BrainTest() {
               cursor={phase === 'rebuild' ? cursor : null}
               onSquare={onSquareClick}
               onSquarePointerDown={onSquarePointerDown}
-              label={phase === 'show' ? 'Memorise this board' : phase === 'scored' ? 'The correct board' : 'Your board'}
+              label={phase === 'show' ? 'Memorize this board' : phase === 'scored' ? 'The correct board' : 'Your board'}
               animatePieces={phase === 'show'}
             />
             {phase === 'scored' && (
@@ -273,7 +273,7 @@ export function BrainTest() {
 
           {phase === 'show' && (
             <div className="card p-5">
-              <h3 className="display text-xl text-ivory-50">Memorise it</h3>
+              <h3 className="display text-xl text-ivory-50">Memorize it</h3>
               <p className="mt-2 text-ivory-300">{allPieces.length} pieces. Masters don't look at pieces one by one; they see familiar shapes. Try it: a castled king, a pawn chain, a rook on an open file.</p>
             </div>
           )}

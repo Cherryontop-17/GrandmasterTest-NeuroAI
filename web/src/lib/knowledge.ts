@@ -30,9 +30,27 @@ function humanFacts(): Fact[] {
   }))
 }
 
+function verdictFact(): Fact[] {
+  const m = AI_MODELS.find((x) => (x.accuracy.clear?.real.n ?? 0) >= RESULTS.n_positions) ?? AI_MODELS[0]
+  if (!m) return []
+  const name = label(m.id)
+  const gap = m.gap.clear?.mean ?? 0
+  const trend = m.gap_trend?.mean
+  const trendLo = m.gap_trend?.lo
+  const grows = trend != null && trendLo != null && trendLo > 0
+  const coh = m.chunks?.clear?.real?.coherence.mean
+  const a = `Partly, but mostly not. A master has a big real-board advantage that grows when the glimpse gets shorter, and remembers a chunk as one unit. ${name} does show a real chunking gap: ${pct(m.accuracy.clear?.real.mean)} on real boards against ${pct(m.accuracy.clear?.random.mean)} on scrambled ones, a gap of ${pp(gap)}. But ${grows ? 'the gap grew with blur, which is the human direction' : `the gap did not grow as the image blurred (change of ${pp(trend)} from clear to heavy, a null result), which is not what a master does`}. Chunk partners were forgotten together only weakly (coherence ${pp(coh)}), so the model mostly reads pieces one at a time. Its mistakes did drift toward typical squares on clear images, which is a human-like bias. So: a chess prior is in there, but not the expert-style chunking a master shows.`
+  return [{
+    id: 'verdict',
+    q: 'Did the AI chunk like a master?',
+    a,
+    keys: ['verdict', 'conclusion', 'answer', 'finding', 'findings', 'did', 'does', 'ai', 'like', 'master', 'grandmaster', 'human', 'brain', 'same', 'similar', 'compare', 'comparison', 'match', 'different', 'remember', 'overall', 'summary', 'takeaway'],
+  }]
+}
+
 const STATIC: Fact[] = [
   { id: 'what', q: 'What is this project?', a: `${CONFIG.title} re-runs the 1973 Chase & Simon chess-memory experiment on AI vision models. A model sees a chess board image and must reconstruct it. Real game positions are compared with scrambled ones: experts recall real boards far better because they "chunk" familiar patterns, and the question is whether AI shows the same gap. Built by ${CONFIG.author} for the ${CONFIG.hackathon}.`, keys: ['project', 'about', 'what', 'this', 'site', 'grandmaster', 'test', 'purpose', 'idea', 'hackathon'] },
-  { id: 'chunking', q: 'What is chunking?', a: 'Chunking is how experts remember: instead of storing pieces one by one, they recognise familiar patterns (a castled king, a pawn chain) as single units. Short-term memory holds only about 7 items, but if each item is a chunk of several pieces, an expert recalls a whole real board. Scramble the pieces and the chunks disappear, so the expert advantage collapses. That gap between real and scrambled boards is the "chunking gap".', keys: ['chunk', 'chunking', 'pattern', 'memory', 'expert', 'why', 'explain', 'gap', 'short-term', 'seven'] },
+  { id: 'chunking', q: 'What is chunking?', a: 'Chunking is how experts remember: instead of storing pieces one by one, they recognise familiar patterns (a castled king, a pawn chain) as single units. Short-term memory holds only about 7 items, but if each item is a chunk of several pieces, an expert recalls a whole real board. Scramble the pieces and the chunks disappear, so the expert advantage collapses. That gap between real and scrambled boards is the "chunking gap".', keys: ['chunk', 'chunks', 'chunking', 'pattern', 'patterns', 'memory', 'expert', 'explain', 'definition', 'mean', 'means', 'gap', 'short-term', 'seven'] },
   { id: 'chase', q: 'What was the Chase & Simon experiment?', a: 'In 1973 William Chase and Herbert Simon showed chess players a board for about five seconds, then asked them to rebuild it. Masters placed roughly 16 of 24-25 pieces correctly on real positions, beginners about 4. On random positions everyone fell to beginner level. The result became the foundation of the chunking theory of expertise.', keys: ['chase', 'simon', '1973', 'experiment', 'original', 'history', 'five', 'seconds'] },
   { id: 'brain', q: 'What does the brain do?', a: 'Brain imaging shows expert chess recognition recruits the fusiform area normally used for faces, engages both hemispheres more evenly than in novices, and routes fast intuitive moves through the basal ganglia (caudate). Experts see a board the way the rest of us see a face: as a whole.', keys: ['brain', 'neuro', 'fusiform', 'fmri', 'imaging', 'basal', 'ganglia', 'caudate', 'hemisphere', 'neuroscience'] },
   { id: 'method', q: 'How was the experiment run?', a: `${RESULTS.n_positions} positions from the Lichess open database (CC0) were rendered as board images, each paired with a scrambled version of the same pieces. Three image conditions: ${CONDS.map((c) => COND_LABEL[c].toLowerCase()).join(', ')}. Every model got the identical prompt at temperature 0 and had to reply with a FEN piece-placement string. Accuracy is the share of the 64 squares reconstructed correctly. Every raw response is cached and published.`, keys: ['method', 'methods', 'how', 'ran', 'pipeline', 'fen', 'lichess', 'positions', 'scoring', 'scored', 'blur', 'condition', 'temperature'] },
@@ -47,8 +65,8 @@ const STATIC: Fact[] = [
   { id: 'paper', q: 'Is there a paper?', a: `Yes: a 4-page paper (PDF) is linked in the Start here section and the footer, along with FINDINGS.md and the raw results folder at ${CONFIG.repo_url}.`, keys: ['paper', 'pdf', 'findings', 'write-up', 'read', 'report', 'devpost'] },
 ]
 
-export const FACTS: Fact[] = [...STATIC, ...modelFacts(), ...humanFacts()]
-export const SUGGESTIONS = ['What is chunking?', 'How did the models do?', 'What was the prompt?', 'What are the limitations?', 'How do I run it myself?']
+export const FACTS: Fact[] = [...verdictFact(), ...STATIC, ...modelFacts(), ...humanFacts()]
+export const SUGGESTIONS = ['Did the AI chunk like a master?', 'What is chunking?', 'How did the models do?', 'What was the prompt?', 'What are the limitations?', 'How do I run it myself?']
 
 const STOP = new Set(['the', 'a', 'an', 'is', 'are', 'was', 'were', 'of', 'to', 'in', 'on', 'and', 'or', 'it', 'do', 'does', 'did', 'what', 'how', 'why', 'can', 'i', 'you', 'me', 'this', 'that', 'tell', 'about', 'please'])
 const tokens = (s: string) => s.toLowerCase().split(/[^a-z0-9.]+/).filter((t) => t.length > 1 && !STOP.has(t))
