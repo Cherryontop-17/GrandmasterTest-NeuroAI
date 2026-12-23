@@ -57,7 +57,7 @@ export function BrainTest() {
 
   useEffect(() => {
     if (phase !== 'show') return
-    const a = setTimeout(() => setAnnounce(`Board shown: ${[...target.entries()].map(([sq, s]) => `${pieceName(s)} ${squareName(sq)}`).join(', ')}. Memorise it.`), 0)
+    const a = setTimeout(() => setAnnounce(`Board shown: ${[...target.entries()].map(([sq, s]) => `${pieceName(s)} ${squareName(sq)}`).join(', ')}. Memorize it.`), 0)
     const i = setInterval(() => setSecondsLeft((s) => s - 1), 1000)
     const t = setTimeout(() => {
       setPhase('rebuild')
