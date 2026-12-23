@@ -59,7 +59,7 @@ export function Glance() {
 
   const trueMarks = new Map<number, 'correct' | 'missing'>()
   for (const [sq, s] of target) trueMarks.set(sq, pred.get(sq) === s ? 'correct' : 'missing')
-  // chunk X-ray: groups of same-colour pieces linked by defence; a group is "recalled as a unit" if every piece is right, "lost as a unit" if none is
+  // chunk X-ray: groups of same-colour pieces linked by defense; a group is "recalled as a unit" if every piece is right, "lost as a unit" if none is
   const groups = useMemo(() => chunks(target), [target])
   const CHUNK_COLOURS = ['#00a888', '#d28e05', '#9887ef', '#e24d8b', '#338ced', '#0aac23', '#eb6263', '#e76624']
   const xrayHighlights = new Map<number, string>()
@@ -124,7 +124,7 @@ export function Glance() {
             </div>
           </figure>
           <figure>
-            <figcaption className="mb-2 text-sm text-ivory-300">The true board <span className="text-ivory-500">· {xray ? 'colour = chunk (pieces that guard each other)' : 'green = recalled, dashed blue = missed'}</span></figcaption>
+            <figcaption className="mb-2 text-sm text-ivory-300">The true board <span className="text-ivory-500">· {xray ? 'color = chunk (pieces that guard each other)' : 'green = recalled, dashed blue = missed'}</span></figcaption>
             <Board placement={target} marks={trueMarks} highlights={xray ? xrayHighlights : undefined} label={xray ? `True board with ${groups.length} chunks highlighted` : 'True board'} coords />
             {xray && (
               <p className="mt-2 text-xs text-ivory-300" aria-live="polite">
@@ -139,12 +139,12 @@ export function Glance() {
               <Board placement={pred} marks={aiMarks} label={`${label(model)} reconstruction`} coords animatePieces={!reduce}>
                 <defs>
                   <marker id={`${uid}-gold`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e9b949" /></marker>
-                  <marker id={`${uid}-grey`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9c8a6" /></marker>
+                  <marker id={`${uid}-gray`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d9c8a6" /></marker>
                 </defs>
                 {mv.map((m) => (
                   <g key={`${m.from}-${m.to}`} pointerEvents="none">
                     <Piece sym={m.sym} x={m.from % 8} y={7 - Math.floor(m.from / 8)} opacity={0.3} />
-                    <motion.line x1={cx(m.from)} y1={cy(m.from)} x2={cx(m.to)} y2={cy(m.to)} stroke={m.towardTypical ? '#e9b949' : '#d9c8a6'} strokeWidth={0.08} strokeDasharray={m.towardTypical ? undefined : '0.15 0.1'} markerEnd={`url(#${uid}-${m.towardTypical ? 'gold' : 'grey'})`} initial={reduce ? false : { pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={reduce ? { duration: 0 } : { duration: 0.5, delay: 0.15 }} />
+                    <motion.line x1={cx(m.from)} y1={cy(m.from)} x2={cx(m.to)} y2={cy(m.to)} stroke={m.towardTypical ? '#e9b949' : '#d9c8a6'} strokeWidth={0.08} strokeDasharray={m.towardTypical ? undefined : '0.15 0.1'} markerEnd={`url(#${uid}-${m.towardTypical ? 'gold' : 'gray'})`} initial={reduce ? false : { pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={reduce ? { duration: 0 } : { duration: 0.5, delay: 0.15 }} />
                   </g>
                 ))}
               </Board>

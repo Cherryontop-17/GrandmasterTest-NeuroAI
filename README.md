@@ -38,7 +38,7 @@ flowchart LR
 
 **Baselines.** *Typical squares*: knows only the piece list and assigns each piece to the square where it most often stands in real games (Hungarian assignment). *Random placement*: 50 random draws per board.
 
-**Metrics.** Recall is the share of target pieces whose exact square holds the same piece. The chunking gap is real minus scrambled, paired by position. The gap trend is the heavy gap minus the clear gap. Normalization is the mean typicality percentile of wrong placements on scrambled boards, compared with the scrambled boards' own typicality (about 0.5). I use 95% bootstrap confidence intervals (4,000 resamples), Wilcoxon signed-rank tests for paired differences and a one-sample t-test for normalization. **Chunk analysis**: each piece on a real board counts as *chunked* if it guards, or is guarded by, a piece of its own colour, otherwise *isolated*. I compare recall for the two groups and measure *coherence*, the probability that a piece's partner is recalled when the piece is recalled minus the same probability when the piece is missed. Coherence is large when chunks are remembered as units (`experiment/src/grandmaster/chunks.py`).
+**Metrics.** Recall is the share of target pieces whose exact square holds the same piece. The chunking gap is real minus scrambled, paired by position. The gap trend is the heavy gap minus the clear gap. Normalization is the mean typicality percentile of wrong placements on scrambled boards, compared with the scrambled boards' own typicality (about 0.5). I use 95% bootstrap confidence intervals (4,000 resamples), Wilcoxon signed-rank tests for paired differences and a one-sample t-test for normalization. **Chunk analysis**: each piece on a real board counts as *chunked* if it guards, or is guarded by, a piece of its own color, otherwise *isolated*. I compare recall for the two groups and measure *coherence*, the probability that a piece's partner is recalled when the piece is recalled minus the same probability when the piece is missed. Coherence is large when chunks are remembered as units (`experiment/src/grandmaster/chunks.py`).
 
 ## Results
 
@@ -113,6 +113,6 @@ Sixty pairs is a small sample. There is one prompt and one rendering style. Host
 
 Chess-specific networks (Leela or AlphaZero style) under the same protocol; a timed human study using the website's test; photographs of physical boards; prompt-sensitivity sweeps; an analysis of which squares models get right first.
 
-## Licence
+## License
 
-Code MIT. Data CC0 (Lichess). DejaVu Sans font under its own free licence.
+Code MIT. Data CC0 (Lichess). DejaVu Sans font under its own free license.

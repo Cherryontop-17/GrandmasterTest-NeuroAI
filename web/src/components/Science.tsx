@@ -4,13 +4,13 @@ import { parseFen } from '../lib/chess'
 import { Board } from './Board'
 import { Section } from './Section'
 
-// A typical middle-game position with recognisable chunks.
+// A typical middle-game position with recognizable chunks.
 const FEN = 'r2q1rk1/pp2bppp/2n1pn2/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1'
 const CHUNKS: { name: string; squares: string[]; blurb: string }[] = [
   { name: 'Castled king', squares: ['g1', 'f1', 'f2', 'g2', 'h2'], blurb: 'King tucked behind three pawns with a rook beside it. A master stores this as one unit, not five pieces.' },
   { name: 'Pawn chain', squares: ['d4', 'e3', 'f2'], blurb: 'Pawns protecting each other diagonally. One familiar shape.' },
   { name: 'Developed knights', squares: ['c3', 'f3'], blurb: 'Knights on their natural squares. So common that you barely need to look.' },
-  { name: 'Mirror: Black\'s castle', squares: ['g8', 'f8', 'f7', 'g7', 'h7'], blurb: 'The same chunk, mirrored. Experts recognise it instantly.' },
+  { name: 'Mirror: Black\'s castle', squares: ['g8', 'f8', 'f7', 'g7', 'h7'], blurb: 'The same chunk, mirrored. Experts recognize it instantly.' },
 ]
 const sq = (n: string) => 'abcdefgh'.indexOf(n[0]) + (Number(n[1]) - 1) * 8
 

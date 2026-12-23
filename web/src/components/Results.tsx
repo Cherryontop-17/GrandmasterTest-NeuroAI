@@ -202,7 +202,7 @@ function ChunkPanel() {
       <figcaption className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="display text-xl text-ivory-50">Inside the chunks: which pieces get remembered?</h3>
-          <p className="text-sm text-ivory-500">Chase &amp; Simon found that the pieces people recall together are bound by chess relations, above all defence: one piece guards the other. On real boards, {share != null ? `${(share * 100).toFixed(0)}%` : 'most'} of pieces have such a partner (“chunked”); the rest stand alone (“isolated”).</p>
+          <p className="text-sm text-ivory-500">Chase &amp; Simon found that the pieces people recall together are bound by chess relations, above all defense: one piece guards the other. On real boards, {share != null ? `${(share * 100).toFixed(0)}%` : 'most'} of pieces have such a partner (“chunked”); the rest stand alone (“isolated”).</p>
         </div>
         <CondTabs cond={cond} setCond={setCond} />
       </figcaption>

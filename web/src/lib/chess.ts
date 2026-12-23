@@ -55,7 +55,7 @@ export function seededShuffle<T>(arr: T[], seed: number): T[] {
   return a
 }
 
-/** Squares attacked by the piece on `sq` given the full placement (used for the defence relation). */
+/** Squares attacked by the piece on `sq` given the full placement (used for the defense relation). */
 export function attacks(p: Placement, sq: number): number[] {
   const s = p.get(sq)
   if (!s) return []
@@ -85,7 +85,7 @@ export function attacks(p: Placement, sq: number): number[] {
   return out
 }
 
-/** Chunks = connected groups of same-colour pieces linked by defence (mirrors experiment/src/grandmaster/chunks.py). */
+/** Chunks = connected groups of same-colour pieces linked by defense (mirrors experiment/src/grandmaster/chunks.py). */
 export function chunks(p: Placement): number[][] {
   const adj = new Map<number, Set<number>>()
   for (const sq of p.keys()) adj.set(sq, new Set())
